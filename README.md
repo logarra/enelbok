@@ -21,7 +21,7 @@
 
 ## 3+1 Amerikan Evi (ev.html)
 
-`ev.html`: three.js ile tek katlı, 3+1 Amerikan ranch evinin içinde birinci şahıs gezinti. Model dosyası yok; ev, mobilyalar ve dokular kodla üretilir.
+`ev.html`: three.js ile tek katlı, 3+1 Amerikan ranch evinin içinde birinci şahıs gezinti. Animasyon filmi / masal kitabı tarzı: altın saat güneşi ve pencere ışık hüzmeleri, lavanta tonlu gölgeler, yuvarlak hatlı mobilyalar, pastel renkler. Model dosyası yok; ev, mobilyalar ve dokular kodla üretilir.
 
 - Telefonda sol başparmak sanal joystick (yürü), sağ başparmak bakış; masaüstünde WASD + sürükle
 - Mini harita (dokun → ışınlan), oda listesi, gece/gündüz, kuş bakışı kat planı
