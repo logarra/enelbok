@@ -14,6 +14,9 @@ medya/*
 *.webp
 *.psd
 
+# Sahne motorunun paketleri npm install ile gelir.
+node_modules/
+
 # Python
 .venv/
 __pycache__/

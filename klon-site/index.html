@@ -3,199 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kök klon sistemi</title>
-<meta name="claude:search" content="Bir YouTube kanalının yapay zekâdan bağımsız çalışma sistemini klasör klasör gezdiren site. Beş katmanlı mimari çizimi, video analizinin özeti, kanal kimliği, hafıza notlarının bağlantı haritası ve dosyaları okunur halde açan bir dosya gezgini içerir. Kırmızı, çivit ve sarı renklerde; bir proje deposu ve Obsidian benzeri not haritası gibi görünür.">
+<title>Santra klon sistemi</title>
+<meta name="claude:search" content="Bir futbol YouTube kanalının yapay zekâdan bağımsız çalışma sistemini klasör klasör gezdiren site. Beş katmanlı mimari çizimi, video analizinin özeti, three.js ile kodla çizilen sahnelerin canlı oynatıcısı, hafıza notlarının bağlantı haritası ve dosyaları okunur halde açan bir dosya gezgini içerir. Çim yeşili, gece ve projektör sarısı renklerde; bir proje deposu, maç grafikleri ve not haritası gibi görünür.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#120d0f);--ink:light-dark(#17151c,#f3eee8);--mut:light-dark(#5f5966,#b4acb6);
---line:light-dark(#e8e2da,#2e2529);--pane:light-dark(#f6f2ec,#1c1418);--card:light-dark(#ffffff,#171014);
---red:#b3212e;--redf:light-dark(#b3212e,#6c111a);--ind:#283081;--indf:light-dark(#283081,#171b4c);
---ind2:light-dark(#283081,#9ea5ec);--yel:#f2b33d;--paper:#fbf8f3;--night:light-dark(#17151c,#09080b);
---link:light-dark(#b3212e,#ff8a93)}
+--bg:light-dark(#ffffff,#0b0f14);--ink:light-dark(#0b0f14,#f4f1ea);--mut:light-dark(#56606b,#9aa3ae);
+--line:light-dark(#e2e5e8,#1f2731);--pane:light-dark(#f2f4f1,#121820);--card:light-dark(#ffffff,#0e131a);
+--night:#0b0f14;--grass:#0f4a2a;--grass2:#13592f;--chalk:#f4f1ea;--yel:#ffd23f;--kart:#e63946;
+--link:light-dark(#0d6a37,#ffd23f);--acc:light-dark(#13592f,#ffd23f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;font-weight:800}
 a{color:var(--link)}
-button{font:inherit;color:inherit}
+button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch}
-.small{font-size:14px;color:var(--mut)}
+.lead{font-size:clamp(18px,1.6vw,20px);max-width:62ch}
+.small{font-size:15px;color:var(--mut)}
+.pitch{background:var(--grass) repeating-linear-gradient(90deg,transparent 0 9vw,rgba(255,255,255,.035) 9vw 18vw);color:var(--chalk)}
+.dark{background:var(--night);color:var(--chalk)}
 
 /* üst şerit */
-nav{background:var(--redf);color:#fff;position:relative;z-index:5}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
-nav b{font-family:Fraunces,serif;font-size:20px;white-space:nowrap}
-nav .scroll{display:flex;gap:4px;margin-left:auto}
-nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:999px;white-space:nowrap;font-size:15px}
-nav a:hover{background:rgba(255,255,255,.14)}
+nav{background:var(--night);color:var(--chalk);position:relative;z-index:5;border-bottom:1px solid #1f2731}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);max-width:none}
+nav b{font:800 24px "Barlow Condensed",sans-serif;white-space:nowrap;display:flex;align-items:center;gap:10px}
+nav b svg{flex:none}
+nav .scroll{display:flex;gap:2px;margin-left:auto}
+nav a{color:var(--chalk);text-decoration:none;padding:10px 12px;border-radius:999px;white-space:nowrap;font-size:16px;font-weight:600}
+nav a:hover{background:rgba(255,255,255,.1)}
 @media(min-width:900px){nav{position:sticky;top:0}}
 
 /* giriş */
-.hero{background:var(--redf);color:#fff;padding-top:clamp(24px,4vw,48px)}
+.hero{padding-top:clamp(24px,4vw,48px)}
 .hero .wrap{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
 @media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
-.hero h1{font-size:clamp(38px,5.4vw,58px);font-weight:800;margin-bottom:18px}
-.hero .lead{color:#fde9ea}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 10px;max-width:520px}
-.figs div{border-top:2px solid rgba(255,255,255,.35);padding-top:8px}
-.figs b{display:block;font:800 clamp(30px,4vw,44px)/1 Fraunces,serif}
-.figs span{font-size:14px;color:#fde9ea}
-.hero .small{color:#f6c9cd}
+.hero h1{font-size:clamp(44px,6vw,72px);margin-bottom:18px}
+.hero .lead{color:#dfeadf}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 10px;max-width:540px}
+.figs div{border-top:3px solid rgba(244,241,234,.4);padding-top:8px}
+.figs b{display:block;font:800 clamp(36px,4.6vw,54px)/1 "Barlow Condensed",sans-serif}
+.figs span{font-size:15px;color:#cfe0d2}
+.hero .small{color:#b9d0bd}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--red);font-weight:650;text-decoration:none;cursor:pointer}
-.btn.o{background:transparent;color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--chalk);background:var(--chalk);color:var(--night);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--chalk)}
+.btn.y{background:var(--yel);border-color:var(--yel);color:var(--night)}
 .stack svg{width:100%;height:auto;display:block}
 .stack g[data-open]{cursor:pointer}
 .stack g[data-open]:hover .fr,.stack g[data-open]:focus .fr{opacity:.88}
-.stack text{font-family:Inter,sans-serif}
-.stack .nm{font:700 21px Fraunces,serif}
+.stack text{font-family:Barlow,sans-serif;font-weight:600}
+.stack .nm{font:800 25px "Barlow Condensed",sans-serif}
 #model{animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-7px)}}
 @media(prefers-reduced-motion:reduce){#model{animation:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;font-weight:600}
-.chips button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
-#swap{margin:12px 0 0;color:#fde9ea;min-height:3.2em}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(244,241,234,.5);background:transparent;color:var(--chalk);cursor:pointer;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--chalk);color:var(--night);border-color:var(--chalk)}
+#swap{margin:12px 0 0;color:#dfeadf;min-height:3.2em}
 
 /* analiz */
-.sec h2{font-size:clamp(32px,4.2vw,48px);margin-bottom:16px;max-width:22ch}
+.sec h2{font-size:clamp(36px,4.6vw,54px);margin-bottom:16px;max-width:22ch}
 .pts{display:grid;gap:30px 40px;margin-top:40px}
 @media(min-width:760px){.pts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pts h3{font-size:clamp(21px,2.2vw,25px);margin-bottom:8px}
+.pts h3{font-size:clamp(24px,2.4vw,28px);margin-bottom:8px}
 .pts p{margin:0 0 8px}
-.lk{background:none;border:0;padding:6px 0;color:var(--link);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.pts .wide{grid-column:1/-1;background:var(--pane);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:8px 40px}
+@media(min-width:900px){.pts .wide{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.lk{background:none;border:0;padding:6px 0;color:var(--link);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px;text-align:left}
 .exp{margin-top:56px}
-.exp h3,.steps h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
+.exp h3,.steps h3{font-size:clamp(28px,3vw,34px);margin-bottom:14px}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-weight:650}
+th{font-weight:700}
 .cmp th:first-child,.cmp td:first-child{color:var(--mut);font-weight:500;width:22%}
-.cmp thead th{font:700 20px Fraunces,serif;border-bottom:3px solid var(--ink)}
-.cmp td.hi{color:var(--link);font-weight:650}
+.cmp thead th{font:800 24px "Barlow Condensed",sans-serif;border-bottom:3px solid var(--ink)}
+.cmp td.hi{color:var(--link);font-weight:700}
 .note{margin-top:14px;max-width:75ch}
 .steps{margin-top:56px;display:grid;gap:22px}
 @media(min-width:900px){.steps{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}}
 .steps ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 @media(min-width:700px){.steps ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .steps li{background:var(--pane);border-radius:16px;padding:18px}
-.steps li b{display:block;font:800 40px/1 Fraunces,serif;color:var(--red);margin-bottom:8px}
+.steps li b{display:block;font:800 48px/1 "Barlow Condensed",sans-serif;color:var(--acc);margin-bottom:8px}
 .fix{margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 
-/* kanal */
-.ch{background:var(--indf);color:#fff}
-.ch .wrap{display:grid;gap:40px}
-@media(min-width:900px){.ch .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.ch .lead{color:#dfe2fb}
-.ch .small{color:#c3c7ee}
-.fmt{margin:28px 0;display:grid;gap:14px}
-.fmt div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center}
-.fmt i{display:block;height:14px;background:var(--yel);border-radius:8px;font-style:normal}
-.fmt span{font-size:14px;color:#c3c7ee;grid-column:2}
-.sw{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.sw div{display:flex;align-items:center;gap:10px;font-size:14px}
-.sw i{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
-.pp{background:var(--paper);color:#17151c;border-radius:20px;padding:clamp(20px,3vw,34px);position:relative;box-shadow:0 18px 0 -6px rgba(0,0,0,.28)}
-.pp::before{content:"";position:absolute;inset:0;border-radius:20px;background:repeating-linear-gradient(transparent 0 31px,rgba(40,48,129,.08) 31px 32px);pointer-events:none}
-.pp small{font-size:14px;color:#6b6470}
-.pp h3{font-size:clamp(52px,7vw,84px);font-weight:800;margin:4px 0 18px}
-.stp{display:flex;flex-wrap:wrap;gap:14px;position:relative}
-.stp div{border:3px solid currentColor;border-radius:12px;padding:6px 12px 8px;transform:rotate(var(--r));background:rgba(251,248,243,.85)}
-.stp div span{display:block;font-size:13px;font-weight:600}
-.stp div em{font:italic 400 22px Fraunces,serif}
-.kc{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:10px}
-.kc svg{width:min(240px,55%);height:auto}
-.kc p{margin:0;font-size:14px;color:#6b6470;max-width:24ch}
-.close{font:italic 400 clamp(24px,3vw,32px)/1.2 Fraunces,serif;margin:26px 0 6px}
+/* kanal ve sahne oynatıcı */
+.ch h2{font-size:clamp(36px,4.6vw,54px);margin-bottom:14px}
+.ch .lead{color:#d6dbe0}
+.ch .small{color:#9aa3ae}
+.chg{display:grid;gap:clamp(24px,3vw,40px);margin-top:28px}
+@media(min-width:980px){.chg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.scr{position:relative;border-radius:14px;overflow:hidden;background:var(--night);aspect-ratio:16/9;outline:1px solid #26303b}
+#kap{position:absolute;left:0;top:0;transform-origin:0 0}
+.scr .load{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#9aa3ae;text-align:center;padding:20px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.ctl button,.ctl select{min-height:44px;border-radius:999px;border:2px solid #3a4652;background:transparent;color:var(--chalk);padding:0 16px;font-weight:700;cursor:pointer}
+.ctl button#pp{background:var(--yel);border-color:var(--yel);color:var(--night);min-width:96px}
+.ctl select{background:var(--night);font-size:16px}
+.ctl input{flex:1;min-width:140px;accent-color:var(--yel);height:44px}
+.ctl output{font:600 15px "JetBrains Mono",monospace;color:#9aa3ae;min-width:6ch;text-align:right}
+.sc{display:flex;gap:6px;margin-top:12px;padding-bottom:6px}
+.sc button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid #2c3742;background:#121820;color:var(--chalk);cursor:pointer;font-size:15px;font-weight:600}
+.sc button small{color:#9aa3ae;font-weight:500;margin-right:6px}
+.sc button[aria-pressed=true]{background:var(--chalk);color:var(--night);border-color:var(--chalk)}
+.sc button[aria-pressed=true] small{color:#56606b}
+#sInfo{margin:10px 0 0;min-height:3em;color:#c8ced5}
+#sInfo b{color:var(--yel);font-weight:700}
+.kt{display:grid;gap:4px}
+.kt h3{font-size:28px;margin-bottom:6px}
+.kt>div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid #1f2731}
+.kt b{font-weight:700}
+.kt small{display:block;color:#9aa3ae;font-size:14px;font-weight:500}
+.kt span{display:flex;flex-wrap:wrap;gap:6px}
+.kt button{min-height:36px;padding:0 10px;border-radius:8px;border:1.5px solid #2c3742;background:none;color:var(--chalk);cursor:pointer;font:600 14px "JetBrains Mono",monospace}
+.kt button:hover,.kt button:focus-visible{border-color:var(--yel);color:var(--yel)}
+.stl{display:grid;gap:28px;margin-top:clamp(32px,4vw,52px);padding-top:clamp(24px,3vw,36px);border-top:1px solid #1f2731}
+@media(min-width:900px){.stl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stl h3{font-size:26px;margin-bottom:12px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw div{font-size:14px;color:#c8ced5}
+.sw i{display:block;height:46px;border-radius:10px;margin-bottom:6px;outline:1px solid #2c3742}
+.sw code{font-size:12px;color:#9aa3ae}
+.ty p{margin:0 0 6px}
+.ty .t1{font:800 56px/1 "Barlow Condensed",sans-serif}
+.ty .t2{font:700 30px/1.1 "Barlow Condensed",sans-serif;color:var(--yel)}
+.ty .t3{font:600 18px/1.4 Barlow,sans-serif}
+.fmt{display:grid;gap:14px}
+.fmt div{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:4px 12px;align-items:center}
+.fmt b{font:800 22px "Barlow Condensed",sans-serif}
+.fmt i{display:block;height:12px;background:var(--yel);border-radius:6px}
+.fmt span{font-size:14px;color:#9aa3ae;grid-column:2}
+.close{font:800 clamp(40px,5vw,60px)/1 "Barlow Condensed",sans-serif;margin:30px 0 6px}
 
 /* harita */
-.gr{background:var(--night);color:#f3eee8}
 .gr .wrap{display:grid;gap:28px}
 @media(min-width:960px){.gr .wrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
-.gr .lead,.gr .small{color:#c9c2cc}
-#graph{width:100%;display:block;border-radius:18px;background:#201c26}
-#graph line{stroke:#6c6676;stroke-width:1}
-#graph line.ix{stroke:#3a3542}
-#graph circle{fill:#f3eee8;cursor:pointer}
-#graph circle.ix{fill:#201c26;stroke:var(--red);stroke-width:4}
+.gr h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:16px}
+.gr .lead,.gr .small{color:#d5e4d8}
+#graph{width:100%;display:block;border-radius:18px;background:var(--night)}
+#graph line{stroke:#3b4753;stroke-width:1}
+#graph line.ix{stroke:#1d252e}
+#graph circle{fill:var(--chalk);cursor:pointer}
+#graph circle.ix{fill:var(--night);stroke:var(--yel);stroke-width:4}
 #graph circle.hub{fill:var(--yel)}
-#graph circle.err{fill:#ff8a93}
+#graph circle.err{fill:var(--kart)}
 #graph g:hover circle,#graph g:focus circle{stroke:#fff;stroke-width:3}
-#graph text{fill:#f3eee8;font:600 13px Inter,sans-serif;paint-order:stroke;stroke:#201c26;stroke-width:4px;pointer-events:none}
+#graph text{fill:var(--chalk);font:600 14px Barlow,sans-serif;paint-order:stroke;stroke:var(--night);stroke-width:4px;pointer-events:none}
 #graph g.lab text{opacity:0}
 #graph g.lab:hover text,#graph g.lab:focus text{opacity:1}
 .bars{display:grid;gap:12px;margin-top:22px}
-.bars button{display:grid;gap:6px;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer;color:#f3eee8}
-.bars span{display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.bars i{display:block;height:12px;border-radius:6px;background:#6c6676}
+.bars button{display:grid;gap:6px;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--chalk)}
+.bars span{display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.bars i{display:block;height:12px;border-radius:6px;background:rgba(244,241,234,.35)}
 .bars button:first-child i{background:var(--yel)}
 
 /* gezgin */
+#dosyalar h2{font-size:clamp(36px,4.6vw,54px)}
 .ex{display:grid;gap:18px;margin-top:28px}
 @media(min-width:900px){.ex{grid-template-columns:320px minmax(0,1fr);align-items:start}}
 .tree{background:var(--pane);border-radius:18px;padding:12px}
 @media(min-width:900px){.tree{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}}
 @media(max-width:899px){#tr{max-height:360px;overflow:auto}}
 .sr{position:relative;margin-bottom:10px}
-.sr input{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:8px 40px 8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.sr input{width:100%;min-height:44px;font:16px Barlow,sans-serif;padding:8px 40px 8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .sr button{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;background:none;cursor:pointer;color:var(--mut);font-size:20px}
 .tree ul{list-style:none;margin:0;padding:0}
 .tree ul ul{padding-left:14px;border-left:1px solid var(--line);margin-left:11px}
-.ti{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;border:0;background:none;border-radius:10px;cursor:pointer;text-align:left;font-size:15px}
+.ti{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;border:0;background:none;border-radius:10px;cursor:pointer;text-align:left;font-size:16px}
 .ti:hover{background:var(--line)}
 .ti.on{background:var(--ink);color:var(--bg)}
 .ti .ar{width:12px;flex:none;transition:transform .15s;color:var(--mut)}
 .ti[aria-expanded=true] .ar{transform:rotate(90deg)}
 .ti .ex2{flex:none;font:600 11px "JetBrains Mono",monospace;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 4px}
 .ti.on .ex2{color:inherit}
-.ti .fd{font-weight:650}
-.ti small{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.ti .fd{font-weight:700}
+.ti small{display:block;font-size:14px;color:var(--mut);font-weight:400}
 .ti.on small{color:inherit}
 .res .ti{display:block}
-.res mark,.vb mark{background:var(--yel);color:#17151c;border-radius:3px}
+.res mark,.vb mark{background:var(--yel);color:var(--night);border-radius:3px}
 .vw{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:60vh}
 .vh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font:600 14px "JetBrains Mono",monospace;margin-right:auto}
 .crumb button{background:none;border:0;padding:6px 4px;cursor:pointer;color:var(--mut);font:inherit}
 .crumb b{padding:6px 4px}
-.tag{font-size:13px;font-weight:650;padding:4px 10px;border-radius:999px;background:var(--pane)}
-.tag.L1{background:#17151c;color:#fff}.tag.L2{background:#c9cce6;color:#17151c}.tag.L3{background:#283081;color:#fff}.tag.L4{background:#f2b33d;color:#17151c}.tag.L5{background:#b3212e;color:#fff}
-.vh .bt{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:14px;font-weight:600}
+.tag{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pane)}
+.tag.L1{background:#161c24;color:#f4f1ea}.tag.L2{background:#13592f;color:#f4f1ea}.tag.L3{background:#f4f1ea;color:#0b0f14;box-shadow:inset 0 0 0 1px #cfcabf}.tag.L4{background:#ffd23f;color:#0b0f14}.tag.L5{background:#0b0f14;color:#ffd23f}
+.vh .bt{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:15px;font-weight:700}
 .vh .bt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vh .bt.pl{background:var(--yel);border-color:var(--yel);color:var(--night)}
 .vb{padding:clamp(18px,3vw,36px);max-width:860px}
-.vb .m1{font-size:clamp(28px,3.4vw,40px);margin:0 0 18px}
-.vb h3{font-size:24px;margin:30px 0 10px}
-.vb h4{font:700 18px Inter,sans-serif;margin:24px 0 8px}
-.vb h5{font:650 16px Inter,sans-serif;margin:18px 0 6px}
+.vb .m1{font-size:clamp(32px,3.8vw,46px);margin:0 0 18px}
+.vb h3{font-size:28px;margin:30px 0 10px}
+.vb h4{font:700 19px Barlow,sans-serif;margin:24px 0 8px}
+.vb h5{font:700 17px Barlow,sans-serif;margin:18px 0 6px}
 .vb p{margin:0 0 14px}
 .vb ul,.vb ol{margin:0 0 14px;padding-left:22px}
 .vb li{margin:4px 0}
 .vb li.ck{list-style:none;margin-left:-22px;padding-left:30px;position:relative}
 .vb li.ck::before{content:"";position:absolute;left:4px;top:5px;width:15px;height:15px;border:2px solid var(--mut);border-radius:4px}
-.vb li.ck.on::before{background:var(--red);border-color:var(--red)}
+.vb li.ck.on::before{background:var(--grass2);border-color:var(--grass2)}
 .vb li.ck.on::after{content:"";position:absolute;left:9px;top:7px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.vb blockquote{margin:0 0 16px;padding:12px 18px;border-left:4px solid var(--red);background:var(--pane);border-radius:0 12px 12px 0}
+.vb blockquote{margin:0 0 16px;padding:12px 18px;border-left:4px solid var(--grass2);background:var(--pane);border-radius:0 12px 12px 0}
 .vb blockquote p:last-child{margin:0}
 .vb hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 .vb :not(pre)>code{background:var(--pane);padding:1px 6px;border-radius:6px}
 .vb a.cl,.vb a.wl{text-decoration:none;border-bottom:1.5px solid currentColor}
 .vb a.cl code{color:var(--link)}
 .vb .bad{color:var(--mut);text-decoration:line-through}
-.vb pre.cb{background:var(--night);color:#efe9e2;padding:14px 16px;border-radius:12px;margin:0 0 16px;font:14px/1.55 "JetBrains Mono",monospace}
+.vb pre.cb{background:var(--night);color:#e9e6de;padding:14px 16px;border-radius:12px;margin:0 0 16px;font:14px/1.55 "JetBrains Mono",monospace}
 .vb pre.cb code{font-size:inherit}
 .vb .scroll{margin:0 0 16px}
-.vb table{font-size:15px}
+.vb table{font-size:16px}
 .vb th{border-bottom:2px solid var(--ink)}
 .fm{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0}
-.fm div{background:var(--pane);border-radius:10px;padding:6px 12px;font-size:14px}
-.fm dt{display:inline;color:var(--mut)}.fm dd{display:inline;margin:0 0 0 6px;font-weight:600}
+.fm div{background:var(--pane);border-radius:10px;padding:6px 12px;font-size:15px}
+.fm dt{display:inline;color:var(--mut)}.fm dd{display:inline;margin:0 0 0 6px;font-weight:700}
 .code{background:var(--pane);border-radius:12px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",monospace}
 .code table{width:auto;min-width:100%}
 .code td{border:0;padding:0 14px 0 0;white-space:pre}
@@ -204,87 +234,88 @@ th{font-weight:650}
 .bk{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
 .bk h4{margin-top:0}
 .bk div{display:flex;flex-wrap:wrap;gap:8px}
-.bk button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:14px}
+.bk button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:15px}
 .load{color:var(--mut);padding:20px}
 
-footer{background:var(--redf);color:#fde9ea}
-footer p{margin:0 0 8px;max-width:75ch}
-footer b{color:#fff}
+footer p{margin:0 0 8px;max-width:75ch;color:#c8ced5}
+footer b{color:var(--chalk)}
+footer code{color:var(--yel)}
 @media(max-width:600px){table{font-size:13px}.stack2 thead{display:none}.stack2 tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack2 td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack2 td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.cmp td:first-child{width:auto;font-weight:700;color:var(--ink);padding-inline-start:0}.cmp td:first-child::before{display:none}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Bölümler"><div class="wrap">
-  <b>Kök · klon</b>
+  <b><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="#f4f1ea" stroke-width="2.5"/><path d="M14 1v26" stroke="#f4f1ea" stroke-width="2"/><circle cx="14" cy="14" r="3" fill="#ffd23f"/></svg>Santra · klon</b>
   <div class="scroll">
-    <a href="#mimari">Mimari</a><a href="#analiz">Video analizi</a><a href="#kanal">Kanal</a><a href="#harita">Hafıza haritası</a><a href="#dosyalar">Dosyalar</a>
+    <a href="#mimari">Mimari</a><a href="#analiz">Video analizi</a><a href="#kanal">Kanal ve sahneler</a><a href="#harita">Hafıza haritası</a><a href="#dosyalar">Dosyalar</a>
   </div>
 </div></nav>
 
-<header class="hero band" id="mimari">
+<header class="hero band pitch" id="mimari">
   <div class="wrap">
     <div>
-      <h1>Kök kanalının klonu</h1>
-      <p class="lead">Bir ses kaydını videoya çeviren sistemin bütün aklı: kurallar, hafıza, iş tarifleri ve küçük programlar. Hangi yapay zekâ açarsa açsın aynı klasörü okur, aynı kanalı tanır. Model değişir, altındaki dört katman yerinde kalır.</p>
+      <h1>Santra kanalının klonu</h1>
+      <p class="lead">Bir ses kaydını futbol videosuna çeviren sistemin bütün aklı: kurallar, hafıza, iş tarifleri ve her kareyi kodla çizen bir sahne motoru. Konu her videoda değişir, stil hiç değişmez. Hangi yapay zekâ açarsa açsın aynı klasörü okur, aynı kanalı tanır.</p>
       <div class="figs">
-        <div><b id="nNot">33</b><span>hafıza notu</span></div>
-        <div><b id="nSk">4</b><span>iş tarifi</span></div>
-        <div><b id="nAr">5</b><span>araç</span></div>
-        <div><b id="nDo">84</b><span>dosya</span></div>
+        <div><b id="nNot">36</b><span>hafıza notu</span></div>
+        <div><b id="nSk">5</b><span>iş tarifi</span></div>
+        <div><b id="nSa">10</b><span>sahne</span></div>
+        <div><b id="nDo">90</b><span>dosya</span></div>
       </div>
       <p class="small">Kanal, notlar ve video klasörleri bu sistem için yazılmış örnek içeriktir.</p>
       <div class="acts">
         <button class="btn" data-open="AGENTS.md">AGENTS.md'yi oku</button>
+        <a class="btn y" href="#kanal">Sahneleri oynat</a>
         <a class="btn o" href="#dosyalar">Bütün dosyalar</a>
       </div>
     </div>
     <div class="stack">
       <svg viewBox="0 0 480 452" role="img" aria-labelledby="stT">
-        <title id="stT">Beş katman: en altta taşıma, üstünde araçlar, bilgi, giriş; en üstte yerinden çıkarılmış model katmanı</title>
-        <ellipse cx="230" cy="434" rx="200" ry="12" fill="rgba(0,0,0,.22)"/>
+        <title id="stT">Beş katman: en altta taşıma, üstünde araçlar ve sahne motoru, bilgi, giriş; en üstte yerinden çıkarılmış model katmanı</title>
+        <ellipse cx="230" cy="434" rx="200" ry="12" fill="rgba(0,0,0,.28)"/>
         <g data-open="tasima/README.md" tabindex="0" role="button" aria-label="Taşıma katmanını aç">
-          <polygon points="30,378 330,378 420,328 120,328" fill="#2b2833"/>
-          <polygon points="330,378 420,328 420,374 330,424" fill="#0c0b0f"/>
-          <rect class="fr" x="30" y="378" width="300" height="46" fill="#17151c"/>
-          <text class="nm" x="44" y="408" fill="#fff">Taşıma</text>
-          <text x="316" y="406" fill="#c9c2cc" font-size="13" text-anchor="end">GitHub · Drive · disk</text>
+          <polygon points="30,378 330,378 420,328 120,328" fill="#26303b"/>
+          <polygon points="330,378 420,328 420,374 330,424" fill="#06090c"/>
+          <rect class="fr" x="30" y="378" width="300" height="46" fill="#161c24"/>
+          <text class="nm" x="44" y="409" fill="#f4f1ea">Taşıma</text>
+          <text x="316" y="406" fill="#9aa3ae" font-size="13" text-anchor="end">GitHub · Drive · disk</text>
         </g>
         <g data-open="araclar/README.md" tabindex="0" role="button" aria-label="Araçlar katmanını aç">
-          <polygon points="30,310 330,310 420,260 120,260" fill="#b5baec"/>
-          <polygon points="330,310 420,260 420,306 330,356" fill="#6f76c0"/>
-          <rect class="fr" x="30" y="310" width="300" height="46" fill="#8f96d8"/>
-          <text class="nm" x="44" y="340" fill="#17151c">Araçlar</text>
-          <text x="316" y="338" fill="#17151c" font-size="13" text-anchor="end">araclar/</text>
+          <polygon points="30,310 330,310 420,260 120,260" fill="#2a8551"/>
+          <polygon points="330,310 420,260 420,306 330,356" fill="#0a3a20"/>
+          <rect class="fr" x="30" y="310" width="300" height="46" fill="#1c6e3e"/>
+          <text class="nm" x="44" y="341" fill="#f4f1ea">Araçlar</text>
+          <text x="316" y="338" fill="#d6f0dc" font-size="13" text-anchor="end">araclar/ · sahne motoru</text>
         </g>
         <g data-open="hafiza/DIZIN.md" tabindex="0" role="button" aria-label="Bilgi katmanını aç">
-          <polygon points="30,242 330,242 420,192 120,192" fill="#3a43a0"/>
-          <polygon points="330,242 420,192 420,238 330,288" fill="#1c2263"/>
-          <rect class="fr" x="30" y="242" width="300" height="46" fill="#283081"/>
-          <text class="nm" x="44" y="272" fill="#fff">Bilgi</text>
-          <text x="316" y="270" fill="#dfe2fb" font-size="13" text-anchor="end">hafiza/ skills/ marka/</text>
+          <polygon points="30,242 330,242 420,192 120,192" fill="#ffffff"/>
+          <polygon points="330,242 420,192 420,238 330,288" fill="#c9c4b8"/>
+          <rect class="fr" x="30" y="242" width="300" height="46" fill="#f4f1ea"/>
+          <text class="nm" x="44" y="273" fill="#0b0f14">Bilgi</text>
+          <text x="316" y="270" fill="#3d4650" font-size="13" text-anchor="end">hafiza/ skills/ marka/</text>
         </g>
         <g data-open="AGENTS.md" tabindex="0" role="button" aria-label="Giriş katmanını aç">
-          <polygon points="30,174 330,174 420,124 120,124" fill="#f7c868"/>
-          <polygon points="330,174 420,124 420,170 330,220" fill="#d9962a"/>
-          <rect class="fr" x="30" y="174" width="300" height="46" fill="#f2b33d"/>
-          <text class="nm" x="44" y="204" fill="#17151c">Giriş</text>
-          <text id="entry" x="316" y="202" fill="#17151c" font-size="13" text-anchor="end">CLAUDE.md → AGENTS.md</text>
-          <polygon points="150,160 300,160 350,132 200,132" fill="none" stroke="#17151c" stroke-width="1.5" stroke-dasharray="5 5" opacity=".5"/>
+          <polygon points="30,174 330,174 420,124 120,124" fill="#ffe27a"/>
+          <polygon points="330,174 420,124 420,170 330,220" fill="#c99d10"/>
+          <rect class="fr" x="30" y="174" width="300" height="46" fill="#ffd23f"/>
+          <text class="nm" x="44" y="205" fill="#0b0f14">Giriş</text>
+          <text id="entry" x="316" y="202" fill="#0b0f14" font-size="13" text-anchor="end">CLAUDE.md → AGENTS.md</text>
+          <polygon points="150,160 300,160 350,132 200,132" fill="none" stroke="#0b0f14" stroke-width="1.5" stroke-dasharray="5 5" opacity=".45"/>
         </g>
         <g id="model" data-open="sistem/model-farklari.md" tabindex="0" role="button" aria-label="Model katmanını aç">
-          <polygon points="30,72 330,72 420,22 120,22" fill="#ffffff"/>
-          <polygon points="330,72 420,22 420,68 330,118" fill="#e4ddd2"/>
-          <rect class="fr" x="30" y="72" width="300" height="46" fill="#fbf8f3"/>
-          <text class="nm" x="44" y="102" fill="#b3212e" id="mName">Claude</text>
-          <text x="316" y="100" fill="#5f5966" font-size="13" text-anchor="end">takılıp çıkar</text>
+          <polygon points="30,72 330,72 420,22 120,22" fill="#1f2731"/>
+          <polygon points="330,72 420,22 420,68 330,118" fill="#05070a"/>
+          <rect class="fr" x="30" y="72" width="300" height="46" fill="#0b0f14"/>
+          <text class="nm" x="44" y="103" fill="#ffd23f" id="mName">Claude</text>
+          <text x="316" y="100" fill="#9aa3ae" font-size="13" text-anchor="end">takılıp çıkar</text>
         </g>
-        <path d="M440 70 V 150 M432 80 l8 -10 8 10 M432 140 l8 10 8 -10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M440 70 V 150 M432 80 l8 -10 8 10 M432 140 l8 10 8 -10" stroke="#f4f1ea" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div class="chips" role="group" aria-label="Model seç">
         <button id="m0" aria-pressed="true">Claude</button><button id="m1" aria-pressed="false">Gemini</button><button id="m2" aria-pressed="false">GPT</button><button id="m3" aria-pressed="false">Yarınki model</button>
       </div>
-      <p id="swap">Claude Code klasörü açınca CLAUDE.md'ye bakar; orada tek satır var: kurallar AGENTS.md'de. Alttaki dört katmanda değişen: hiçbir şey.</p>
+      <p id="swap">Claude Code klasörü açınca CLAUDE.md'ye bakar; orada tek satır var: kurallar AGENTS.md'de. Alttaki dört katmanda değişen: hiçbir şey. Videonun görüntüsü de aynı kalır, çünkü kareleri model değil kod çiziyor.</p>
     </div>
   </div>
 </header>
@@ -318,7 +349,7 @@ footer b{color:#fff}
       <div>
         <h3>Kontrollü hafıza: neyin kural olacağına insan karar verir</h3>
         <p>"Burası soluk kalmış" gibi anlık bir söz kural olursa üç ayda 500 yasak birikir, ajan hiçbir şey yapamaz, işler birbirinin aynısı olur. Kesin söylenen yazılır, öylesine söylenen yazılmaz; ajan emin değilse "kural olarak alayım mı" diye sorar.</p>
-        <button class="lk" data-open="videolar/2026-12-yogurt/durum.md">Bu sistemde: "soluk kalmış" notu hafızaya değil, videonun durum dosyasına</button>
+        <button class="lk" data-open="videolar/2026-12-presin-anatomisi/durum.md">Bu sistemde: "soluk kalmış" notu hafızaya değil, pres videosunun durum dosyasına</button>
       </div>
       <div>
         <h3>Tarifler ve araçlar ayrı durur</h3>
@@ -334,6 +365,14 @@ footer b{color:#fff}
         <h3>Sistemi kuran ajan sistemi denetlemesin</h3>
         <p>Kuran ajan kendi kurduğu yapıda kör olabilir. Aynı model olabilir ama başka bir ajan, temiz bir sohbetle bütün sistemi dışarıdan baksın.</p>
         <button class="lk" data-open="sistem/denetim.md">Bu sistemde: sistem/denetim.md</button>
+      </div>
+      <div class="wide">
+        <h3>Bu klonda bir adım daha: görseli model değil kod çiziyor</h3>
+        <div>
+          <p>Videoda modele göre değişen tek iş görsel üretimdi: biri kendi görsel modelini kullandı, biri harici bir araca bağlandı, biri hiç üretmedi; kredi ve kota da buradan yandı. Bu klonda o iş modelden tamamen çıktı. On sahnelik bir three.js motoru her kareyi çiziyor; model sadece hangi cümlede hangi sahnenin olacağını <code>sahneler.json</code>'a yazıyor. Aynı dosyayı hangi model yazarsa yazsın video aynı görünüyor, önizlemede onaylanan kare son videoda da aynı.</p>
+          <button class="lk" data-open="araclar/sahne/KATALOG.md">Bu sistemde: araclar/sahne/KATALOG.md</button>
+          <button class="lk" data-open="hafiza/kod-disi-gorsel-yok.md">Kural: hafiza/kod-disi-gorsel-yok.md</button>
+        </div>
       </div>
     </div>
 
@@ -353,7 +392,7 @@ footer b{color:#fff}
           </tbody>
         </table>
       </div>
-      <p class="note">Üçü de klasörü açtı, kuralları okudu, anlatıcıyı tanıdı. Fark tarzda değil, model kalitesinde ve harcanan parada. Bunun yanında tarz ile modelin uyumu var, her model aynı kurala aynı titizlikle uymuyor ve görsel üretim yolu modele göre değişiyor. Kotaya dikkat: 37 saniye kotanın beşte birini yediyse 15 dakikalık bir video o planla tek oturuşta çıkmayabilir.</p>
+      <p class="note">Üçü de klasörü açtı, kuralları okudu, anlatıcıyı tanıdı. Fark tarzda değil, model kalitesinde ve harcanan parada. Bunun yanında tarz ile modelin uyumu var, her model aynı kurala aynı titizlikle uymuyor ve görsel üretim yolu modele göre değişiyor. Kotaya dikkat: 37 saniye kotanın beşte birini yediyse 15 dakikalık bir video o planla tek oturuşta çıkmayabilir. Bu klonda görsel kodla çizildiği için görsel yolu farkı ve görsel kredisi yok; modeller arasında karşılaştırılan şey sahne seçimi.</p>
       <button class="lk" data-open="sistem/model-denemesi.md">Bu sistemde: yeni model deneme protokolü</button>
     </div>
 
@@ -373,78 +412,73 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="ch band" id="kanal">
+<section class="ch band dark" id="kanal">
   <div class="wrap">
-    <div>
-      <h2 style="font-size:clamp(32px,4.2vw,48px);margin-bottom:16px">Senin kanalın: Kök</h2>
-      <p class="lead">Kategori eğitim, konu dil ve tarih. Her videoda Türkçede her gün kullandığımız tek bir kelimenin nereden geldiği, hangi dillerden ve yollardan geçip bize ulaştığı anlatılır. Kelime bir yolcu, geçtiği diller pasaportundaki mühürler. Renkler doğal boyalardan: kanalın adı da kökünden kırmızı boya çıkan kökboyadan.</p>
-      <div class="fmt">
-        <div><b>Kelime yolculuğu</b><i style="width:100%"></i><span>8–12 dakika · iki haftada bir · dört bölüm: Bugün, Dün, Yol, Dönüş</span></div>
-        <div><b>Sahte Kök</b><i style="width:50%"></i><span>4–6 dakika · ayda bir · uydurma kökenler ve neden tutmadıkları</span></div>
-        <div><b>Kökçük</b><i style="width:8%"></i><span>60 saniye altı · haftada iki · tek kelime, tek şaşırtıcı bilgi</span></div>
+    <h2>Senin kanalın: Santra</h2>
+    <p class="lead">Futbolla ilgili her şey: kural, taktik, maç, oyuncu, kulüp tarihi, veri, gündem. Konu sabit değil; her videonun konusunu ses kaydı belirler. Ajan kaydı dinler, ne anlatıldığını ve hangi türde olduğunu anlar, sahneleri katalogdan ona göre seçer. Sabit olan tek şey stil: gece maçı ışığında, kodla çizilmiş bir saha.</p>
+
+    <div class="chg">
+      <div class="pl">
+        <div class="scr" id="scr"><div id="kap"></div><p class="load" id="plMsg">Sahne motoru yükleniyor…</p></div>
+        <div class="ctl">
+          <button id="pp" disabled>Oynat</button>
+          <input id="tz" type="range" min="0" max="1000" value="0" aria-label="Sahnenin zamanı" disabled>
+          <output id="ts">0,0 sn</output>
+          <select id="kay" aria-label="Ne oynatılsın"><option value="">Katalog örnekleri</option></select>
+        </div>
+        <div class="sc scroll" id="sc" role="group" aria-label="Sahneler"></div>
+        <p id="sInfo"></p>
+        <p class="small">Bu oynatıcı, render aracının kullandığı sahne kodunun aynısını tarayıcıda çalıştırır (<code>araclar/sahne/</code>). Videolar listesinden bir video seçince o videonun <code>sahneler.json</code>'u sahne sahne oynar; altyazı yerine sahnenin <code>ses</code> alanı görünür.</p>
       </div>
-      <div class="sw">
-        <div><i style="background:#b3212e"></i>Kökboya</div>
-        <div><i style="background:#283081"></i>Çivit</div>
-        <div><i style="background:#f2b33d"></i>Cehri</div>
-        <div><i style="background:#fbf8f3"></i>Kâğıt</div>
-        <div><i style="background:#17151c"></i>Mürekkep</div>
-      </div>
-      <p class="close">"Bir dahaki kelimede görüşürüz."</p>
-      <p class="small">Her video bu cümleyle biter. Başlıklar Fraunces, altyazı ve kaynak kartları Inter.</p>
-      <div class="acts">
-        <button class="btn" data-open="marka/kimlik.md">Kanal kimliği</button>
-        <button class="btn o" data-open="marka/kurtcuk.md">Kurtçuk çizim rehberi</button>
+      <div class="kt" id="kt">
+        <h3>Konu değişir, sahneler aynı kalır</h3>
+        <p class="small" style="margin:0 0 6px">Ajanın kayıttan çıkardığı konu türü ve o türde ağırlıklı kullanılan sahneler. Bir sahne adına dokun, oynatıcıda açılsın.</p>
       </div>
     </div>
-    <div>
-      <div class="pp">
-        <small>Kelime pasaportu · imza sahnesi</small>
-        <h3>kahve</h3>
-        <div class="stp">
-          <div style="--r:-5deg;color:#b3212e"><span>Arapça</span><em>qahwa</em></div>
-          <div style="--r:3deg;color:#b3212e"><span>Osmanlı Türkçesi</span><em>kahve</em></div>
-          <div style="--r:-2deg;color:#283081"><span>İtalyanca</span><em>caffè</em></div>
-          <div style="--r:4deg;color:#283081"><span>Fransızca</span><em>café</em></div>
-          <div style="--r:-4deg;color:#b3212e"><span>Türkçe, geri dönüş</span><em>kafe</em></div>
+
+    <div class="stl">
+      <div>
+        <h3>Renkler</h3>
+        <div class="sw">
+          <div><i style="background:#0b0f14"></i>Gece <code>#0b0f14</code></div>
+          <div><i style="background:#13592f"></i>Çim <code>#13592f</code></div>
+          <div><i style="background:#f4f1ea"></i>Tebeşir <code>#f4f1ea</code></div>
+          <div><i style="background:#ffd23f"></i>Projektör <code>#ffd23f</code></div>
+          <div><i style="background:#e63946"></i>Kart, yalnız ofsayt çizgisi <code>#e63946</code></div>
+          <div><i style="background:#8a94a0"></i>Duman <code>#8a94a0</code></div>
         </div>
-        <div class="kc">
-          <p>Mühürleri maskot Kurtçuk vurur. Kitap kurdudur ama kitap kemirmez: okur.</p>
-          <svg viewBox="0 0 260 160" role="img" aria-label="Kurtçuk: gözlüklü, sarı, beş boğumlu kitap kurdu, elinde kırmızı mühür">
-            <ellipse cx="128" cy="146" rx="104" ry="7" fill="rgba(23,21,28,.16)"/>
-            <g stroke="#b97f1f" stroke-width="4" stroke-linecap="round"><path d="M98 128 l-4 12 M112 128 l2 12 M140 128 l-2 12 M152 126 l4 12"/></g>
-            <circle cx="40" cy="118" r="18" fill="#d9962a"/><circle cx="42" cy="115" r="15" fill="#f2b33d"/>
-            <circle cx="70" cy="112" r="22" fill="#d9962a"/><circle cx="72" cy="108" r="19" fill="#f2b33d"/>
-            <circle cx="102" cy="108" r="24" fill="#d9962a"/><circle cx="104" cy="104" r="21" fill="#f2b33d"/>
-            <circle cx="136" cy="106" r="26" fill="#d9962a"/><circle cx="138" cy="102" r="23" fill="#f2b33d"/>
-            <path d="M150 74 Q140 48 132 40" stroke="#d9962a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="131" cy="38" r="5" fill="#f2b33d"/>
-            <path d="M176 66 Q182 44 194 36" stroke="#d9962a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="196" cy="35" r="5" fill="#f2b33d"/>
-            <circle cx="176" cy="98" r="34" fill="#d9962a"/><circle cx="179" cy="94" r="30" fill="#f2b33d"/>
-            <ellipse cx="190" cy="78" rx="9" ry="5" fill="#fff" opacity=".45"/>
-            <path d="M228 120 h-26" stroke="#d9962a" stroke-width="5" stroke-linecap="round"/>
-            <rect x="224" y="96" width="9" height="22" rx="4" fill="#8a5a2b"/><circle cx="228.5" cy="94" r="7" fill="#8a5a2b"/>
-            <rect x="215" y="117" width="27" height="10" rx="3" fill="#b3212e"/>
-            <circle cx="182" cy="92" r="12" fill="rgba(255,255,255,.35)" stroke="#283081" stroke-width="3.5"/>
-            <circle cx="206" cy="94" r="10" fill="rgba(255,255,255,.35)" stroke="#283081" stroke-width="3.5"/>
-            <path d="M194 92 h2" stroke="#283081" stroke-width="3.5"/>
-            <circle cx="185" cy="94" r="3.2" fill="#17151c"/><circle cx="208" cy="95" r="2.8" fill="#17151c"/>
-            <circle cx="177" cy="87" r="2.4" fill="#fff"/><circle cx="202" cy="90" r="2" fill="#fff"/>
-            <path d="M196 112 q6 4 12 0" stroke="#17151c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          </svg>
+        <div class="acts"><button class="btn o" data-open="marka/renkler.md">marka/renkler.md</button></div>
+      </div>
+      <div class="ty">
+        <h3>Yazı</h3>
+        <p class="t1">Barlow Condensed 800</p>
+        <p class="t2">Ara başlık, 700</p>
+        <p class="t3">Gövde ve altyazı Barlow 600. Sayılar Türkçe biçimde: 4,1 · 47.312 · 2–1 · 45+2'</p>
+        <div class="acts"><button class="btn o" data-open="marka/yazi.md">marka/yazi.md</button></div>
+      </div>
+      <div>
+        <h3>Formatlar</h3>
+        <div class="fmt">
+          <div><b>Uzun</b><i style="width:100%"></i><span>8–15 dakika · haftada bir · dört bölüm: Başlama düdüğü, Kural kitabı, Sahada, Uzatmalar</span></div>
+          <div><b>Gündem</b><i style="width:40%"></i><span>3–6 dakika · büyük bir maçtan sonra · haftada en fazla bir</span></div>
+          <div><b>Kısa</b><i style="width:7%"></i><span>60 saniye altı · dikey · tek soru, tek cevap</span></div>
         </div>
+        <p class="close">Top sizde.</p>
+        <p class="small">Her video bu cümleyle, topun santra noktasına yuvarlandığı sahneyle biter.</p>
+        <div class="acts"><button class="btn" data-open="marka/kimlik.md">Kanal kimliği</button><button class="btn o" data-open="araclar/sahne/KATALOG.md">Sahne kataloğu</button></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="gr band" id="harita">
+<section class="gr band pitch" id="harita">
   <div class="wrap">
     <div>
       <svg id="graph" role="img" aria-label="Hafıza notlarının bağlantı haritası"></svg>
     </div>
     <div>
-      <h2 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px">Hafızanın haritası</h2>
-      <p class="lead">Her nokta bir not, her çizgi notların birbirine verdiği yol. Kırmızı halka dizin: her nota oradan gidilir. Pembe noktalar hata notları. Sarı nokta en çok bağlantı alan not: <span id="hubT">köken söylüyorsam kaynağını ekranda göster</span>.</p>
+      <h2>Hafızanın haritası</h2>
+      <p class="lead">Her nokta bir not, her çizgi notların birbirine verdiği yol. Sarı halka dizin: her nota oradan gidilir. Kırmızı noktalar hata notları. Sarı nokta en çok bağlantı alan not: <span id="hubT">kaynak ekranda</span>.</p>
       <p class="small">Bir noktaya dokun, not aşağıda açılsın. Videodaki Obsidian görünümünün karşılığı; ajan için şart değil, insan gözü için.</p>
       <div class="bars" id="bars"></div>
     </div>
@@ -468,10 +502,10 @@ footer b{color:#fff}
   </div>
 </section>
 
-<footer class="band">
+<footer class="band dark">
   <div class="wrap">
-    <p><b>Nerede duruyor:</b> sistem repoda <code>klon/</code> klasöründe, bu sayfanın kaynağı <code>klon-site/</code> klasöründe. <code>klon/</code> değişince <code>python3 klon-site/build.py</code> dosya listesini yeniler.</p>
-    <p>Kendi kanalına uyarlarken ilk açılacak dosya AGENTS.md; sonra hafıza dizini, sonra bir tarif.</p>
+    <p><b>Nerede duruyor:</b> sistem repoda <code>klon/</code> klasöründe, bu sayfanın kaynağı <code>klon-site/</code> klasöründe. <code>klon/</code> değişince <code>python3 klon-site/build.py</code> dosya listesini ve oynatıcının sahne kodunu yeniler.</p>
+    <p>Kendi kanalına uyarlarken ilk açılacak dosya AGENTS.md; sonra hafıza dizini, sonra bir tarif. Stili değiştirmek istersen tek yer var: <code>araclar/sahne/motor.js</code> içindeki <code>STIL</code>.</p>
   </div>
 </footer>
 
@@ -486,10 +520,10 @@ for(const tb of document.querySelectorAll('.stack2')){const hd=[...tb.rows[0].ce
 
 /* model değiştirici */
 const MODELS=[
- ['Claude','CLAUDE.md → AGENTS.md','Claude Code klasörü açınca CLAUDE.md\'ye bakar; orada tek satır var: kurallar AGENTS.md\'de. Alttaki dört katmanda değişen: hiçbir şey.'],
- ['Gemini','GEMINI.md → AGENTS.md','Gemini CLI GEMINI.md\'ye bakar, yine tek satır. Antigravity AGENTS.md\'yi doğrudan okuyabilir. Hafıza, tarifler, araçlar aynı.'],
- ['GPT','AGENTS.md','Codex doğrudan AGENTS.md\'yi okur; yönlendirmeye bile gerek yok. Değişen tek şey görsel üretim yolu, o da sistem/model-farklari.md\'de yazılı.'],
- ['Yarınki model','YENI.md → AGENTS.md','Başka bir ada bakıyorsa o adla tek satırlık bir dosya açılır. O kadar. Sonra üç mesajlık deneme protokolü çalıştırılır.']];
+ ['Claude','CLAUDE.md → AGENTS.md','Claude Code klasörü açınca CLAUDE.md\'ye bakar; orada tek satır var: kurallar AGENTS.md\'de. Alttaki dört katmanda değişen: hiçbir şey. Videonun görüntüsü de aynı kalır, çünkü kareleri model değil kod çiziyor.'],
+ ['Gemini','GEMINI.md → AGENTS.md','Gemini CLI GEMINI.md\'ye bakar, yine tek satır. Antigravity AGENTS.md\'yi doğrudan okuyabilir. Hafıza, tarifler, sahne motoru aynı; aynı sahneler.json aynı videoyu verir.'],
+ ['GPT','AGENTS.md','Codex doğrudan AGENTS.md\'yi okur; yönlendirmeye bile gerek yok. Kendi görsel modeli olsa da kullanılmaz: her kare kodla çizilir.'],
+ ['Yarınki model','YENI.md → AGENTS.md','Başka bir ada bakıyorsa o adla tek satırlık bir dosya açılır. O kadar. Sonra dört mesajlık deneme protokolü çalıştırılır; karşılaştırılan şey sahne seçimi.']];
 MODELS.forEach((m,i)=>$('#m'+i).addEventListener('click',()=>{
   MODELS.forEach((_,j)=>$('#m'+j).setAttribute('aria-pressed',String(i===j)));
   $('#mName').textContent=m[0];$('#entry').textContent=m[1];$('#swap').textContent=m[2];
@@ -497,8 +531,8 @@ MODELS.forEach((m,i)=>$('#m'+i).addEventListener('click',()=>{
 
 /* veri */
 let F=[],byP=new Map(),byStem=new Map(),cur=null,raw=false;
-const open=new Set(['sistem','skills','skills/metin-hazirla','skills/uzun-video','skills/kisa-video','skills/baslik-kapak','marka','araclar','tasima']);
-const DESC={sistem:'Mimari, denetim, model farkları',hafiza:'Kontrollü hafıza: notlar ve dizin',skills:'İş tarifleri',marka:'Renk, yazı, Kurtçuk, ses tonu',araclar:'Modelden bağımsız programlar',tasima:'GitHub, Drive, yerel disk',videolar:'Her video için çalışma klasörü',medya:'Drive\'da durur, git\'e girmez','.githooks':'Commit imza kontrolü'};
+const open=new Set(['sistem','skills','marka','araclar','araclar/sahne','tasima','videolar']);
+const DESC={sistem:'Mimari, denetim, model farkları',hafiza:'Kontrollü hafıza: notlar ve dizin',skills:'İş tarifleri',marka:'Renk, yazı, hareket, sahne stili, ses tonu',araclar:'Modelden bağımsız programlar ve sahne motoru',tasima:'GitHub, Drive, yerel disk',videolar:'Her video için çalışma klasörü',medya:'Drive\'da durur, git\'e girmez','.githooks':'Commit imza kontrolü'};
 const ORDER=['AGENTS.md','CLAUDE.md','GEMINI.md','README.md','.gitignore','sistem','hafiza','skills','marka','araclar','tasima','videolar','medya','.githooks'];
 const layer=p=>{
   if(/^(AGENTS|CLAUDE|GEMINI)\.md$/.test(p))return['L4','Giriş katmanı'];
@@ -617,8 +651,8 @@ function md(src){
 }
 function codeView(src,e){
   const ls=src.replace(/\n$/,'').split('\n');
-  const cm=['py','sh','txt','gitignore'].includes(e)||e==='sh';
-  return `<div class="code"><table>${ls.map((l,n)=>`<tr><td class="ln">${n+1}</td><td${cm&&/^\s*#/.test(l)?' class="cm"':''}>${esc(l)||' '}</td></tr>`).join('')}</table></div>`;
+  const cm=['py','sh','txt','gitignore'].includes(e)?/^\s*#/:['js','mjs'].includes(e)?/^\s*\/\//:e==='html'?/^\s*<!--/:null;
+  return `<div class="code"><table>${ls.map((l,n)=>`<tr><td class="ln">${n+1}</td><td${cm&&cm.test(l)?' class="cm"':''}>${esc(l)||' '}</td></tr>`).join('')}</table></div>`;
 }
 function csvView(src){
   const rows=src.trim().split('\n').map(r=>{const out=[];let c='',q=false;for(const ch of r){if(ch==='"')q=!q;else if(ch===','&&!q){out.push(c);c=''}else c+=ch}out.push(c);return out});
@@ -641,7 +675,7 @@ function show(p,{scroll=false,hash=true}={}){
   const parts=p.split('/');
   const crumb=parts.map((s,i)=>i<parts.length-1?`<button data-dir="${esc(parts.slice(0,i+1).join('/'))}">${esc(s)}/</button>`:`<b>${esc(s)}</b>`).join('');
   const lines=x.c.split('\n').length;
-  $('#vh').innerHTML=`<div class="crumb">${crumb}</div><span class="tag ${lc}">${ln}</span>${e==='md'?`<button class="bt" id="rawB" aria-pressed="${raw}">Ham metin</button>`:''}<button class="bt" id="cpB">Kopyala</button>`;
+  $('#vh').innerHTML=`<div class="crumb">${crumb}</div><span class="tag ${lc}">${ln}</span>${/^videolar\/(?!_sablon)[^/]+\/sahneler\.json$/.test(p)?'<button class="bt pl" id="plB">Sahneleri oynat</button>':''}${e==='md'?`<button class="bt" id="rawB" aria-pressed="${raw}">Ham metin</button>`:''}<button class="bt" id="cpB">Kopyala</button>`;
   let body=e==='md'&&!raw?md(x.c):e==='csv'&&!raw?csvView(x.c):codeView(x.c,e);
   const bl=backlinks(p);
   if(bl.length)body+=`<div class="bk"><h4>Bu dosyaya bağlananlar (${bl.length})</h4><div>${bl.map(b=>`<button data-p="${esc(b)}">${esc(b)}</button>`).join('')}</div></div>`;
@@ -662,7 +696,8 @@ function openDir(d){
 }
 
 document.addEventListener('click',ev=>{
-  const t=ev.target.closest('[data-open],[data-p],[data-d],[data-dir],#rawB,#cpB');if(!t)return;
+  const t=ev.target.closest('[data-open],[data-p],[data-d],[data-dir],#rawB,#cpB,#plB');if(!t)return;
+  if(t.id==='plB'){plSources();$('#kay').value=cur;if(M)plList();$('#kanal').scrollIntoView({behavior:'auto'});return}
   if(t.id==='rawB'){raw=!raw;show(cur,{hash:false});return}
   if(t.id==='cpB'){const x=byP.get(cur);try{navigator.clipboard.writeText(x.c).then(()=>{t.textContent='Kopyalandı'},()=>{t.textContent='Kopyalanamadı'})}catch(_){t.textContent='Kopyalanamadı'}return}
   ev.preventDefault();
@@ -719,6 +754,70 @@ $('#graph').addEventListener('keydown',e=>{const g=e.target.closest('g[data-p]')
 $('#graph').addEventListener('click',e=>{const g=e.target.closest('g[data-p]');if(g){e.stopPropagation();show(g.dataset.p,{scroll:true})}},true);
 let lastW=0;const graphRO=new ResizeObserver(()=>{const w=$('#graph').clientWidth;if(w!==lastW){lastW=w;drawGraph()}});graphRO.observe($('#graph'));
 
+/* sahne oynatıcı: render aracının sahne kodu, burada canlı */
+const KT=[['Kural','ofsayt, el, penaltı, VAR',['saha3d','yazi','zaman']],['Taktik','diziliş, pres, rol',['taktik','saha3d','istatistik']],['Maç','skor, dakika, kırılma anı',['skor','saha3d','taktik']],['Oyuncu','kariyer, mevki, rakamlar',['oyuncu','zaman','istatistik']],['Kulüp ve tarih','kuruluş, dönem, eski maç',['zaman','skor','yazi']],['Veri','karşılaştırma, para',['istatistik','yazi']],['Gündem ve transfer','haber, söylenti, bedel',['yazi','oyuncu','istatistik']]];
+$('#kt').insertAdjacentHTML('beforeend',KT.map(([a,b,c])=>`<div><b>${a}<small>${b}</small></b><span>${c.map(x=>`<button data-sahne="${x}">${x}</button>`).join('')}</span></div>`).join(''));
+const W0=1280,H0=720;
+let K=null,M=null,PL=[],pi=0,pt=0,pd=1,pOn=false,pLast=0,pWant=null,pRun=false;
+const fmtT=t=>t.toFixed(1).replace('.',',')+' sn';
+function plScale(){const w=$('#scr').clientWidth;if(w)$('#kap').style.transform=`scale(${w/W0})`}
+const plRO=new ResizeObserver(plScale);plRO.observe($('#scr'));
+function plDraw(){if(!M)return;M.kare(pt);$('#tz').value=String(Math.round(pt/pd*1000));$('#ts').textContent=fmtT(pt)}
+function plLoad(i,o={}){pWant=[i,o];if(!pRun)plRun()}
+async function plRun(){pRun=true;while(pWant){const[i,o]=pWant;pWant=null;await plLoad0(i,o)}pRun=false}
+async function plLoad0(i,{at=0}={}){
+  if(!M||!PL.length)return;
+  pi=(i%PL.length+PL.length)%PL.length;const s=PL[pi];
+  try{await M.hazirla(s,{bas:s.bas??0,altyazi:s.ses?[{bas:s.bas??0,son:s.son??0,metin:s.ses}]:[]})}
+  catch(e){$('#sInfo').textContent='Bu sahne açılamadı: '+e.message;return}
+  pd=M.sure||1;pt=Math.min(at*pd,pd);
+  for(const b of document.querySelectorAll('#sc button'))b.setAttribute('aria-pressed',String(+b.dataset.i===pi));
+  const on=document.querySelector('#sc button[aria-pressed=true]'),sc=$('#sc');
+  if(on)sc.scrollLeft=on.offsetLeft-sc.offsetLeft-sc.clientWidth/2+on.clientWidth/2;
+  const m=K[s.tur]&&K[s.tur].bilgi,vid=$('#kay').value;
+  $('#sInfo').innerHTML=`<b>${esc(s.tur)}</b> · ${esc(m?m.ne:'')}${vid?` · videoda ${esc(fmtT(s.bas??0))}`:''}`;
+  plDraw();
+}
+function plList(at){
+  const v=$('#kay').value;
+  if(!v)PL=Object.values(K).map(m=>m.bilgi.ornek);
+  else{try{PL=JSON.parse(byP.get(v).c).sahneler||[]}catch(e){PL=[]}}
+  $('#sc').innerHTML=PL.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${v&&s.id?`<small>${esc(s.id)}</small>`:''}${esc(s.tur)}</button>`).join('');
+  plLoad(0,{at:at??(v?0:.6)});
+}
+function plSources(){
+  const sel=$('#kay'),was=sel.value;
+  const vids=F.filter(x=>/^videolar\/(?!_sablon)[^/]+\/sahneler\.json$/.test(x.p));
+  sel.innerHTML='<option value="">Katalog örnekleri</option>'+vids.map(x=>`<option value="${esc(x.p)}">${esc(x.p.split('/')[1])}</option>`).join('');
+  sel.value=was;
+}
+function plTick(n){
+  if(!pOn)return;
+  if(M&&!pRun){pt+=Math.min(.1,(n-pLast)/1000);if(pt>=pd)plLoad(pi+1);else plDraw()}
+  pLast=n;requestAnimationFrame(plTick);
+}
+function plPlay(on){pOn=!!(on&&M);$('#pp').textContent=pOn?'Durdur':'Oynat';if(pOn){pLast=performance.now();requestAnimationFrame(plTick)}}
+let plStarted=false;
+async function plInit(){
+  if(plStarted)return;plStarted=true;
+  try{
+    const[{motorKur},{KATALOG}]=await Promise.all([import('./sahne/motor.js'),import('./sahne/katalog.js')]);
+    K=KATALOG;M=await motorKur($('#kap'),{gen:W0,yuk:H0,katalog:K});
+    $('#plMsg').remove();plScale();
+    $('#pp').disabled=false;$('#tz').disabled=false;
+    plList();
+  }catch(e){$('#plMsg').textContent='Sahne motoru açılamadı ('+e.message+'). Sayfa klon-site/ klasöründen, sahne/ klasörüyle birlikte açılmalı.'}
+}
+const plIO=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)plInit();else plPlay(false)}},{rootMargin:'400px 0px'});
+plIO.observe($('#kanal'));
+$('#pp').addEventListener('click',()=>plPlay(!pOn));
+$('#tz').addEventListener('input',()=>{pt=$('#tz').value/1000*pd;plDraw()});
+$('#kay').addEventListener('change',()=>{plPlay(false);if(M)plList()});
+$('#sc').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)plLoad(+b.dataset.i)});
+$('#kt').addEventListener('click',e=>{const b=e.target.closest('button[data-sahne]');if(!b||!M)return;
+  $('#kay').value='';plPlay(false);plList();plLoad(Math.max(0,PL.findIndex(s=>s.tur===b.dataset.sahne)),{at:.6});
+  if($('#scr').getBoundingClientRect().top<0)$('#scr').scrollIntoView({block:'start'})});
+
 /* yükle */
 function start(list){
   F=list;byP=new Map(F.map(x=>[x.p,x]));
@@ -726,9 +825,9 @@ function start(list){
   TREE=build();
   $('#nNot').textContent=F.filter(x=>/^hafiza\/(?!DIZIN)[^/]+\.md$/.test(x.p)).length;
   $('#nSk').textContent=F.filter(x=>/^skills\/[^/]+\/SKILL\.md$/.test(x.p)).length;
-  $('#nAr').textContent=F.filter(x=>/^araclar\/[^/]+\.py$/.test(x.p)).length;
+  $('#nSa').textContent=F.filter(x=>/^araclar\/sahne\/sahneler\/[^/]+\.js$/.test(x.p)).length;
   $('#nDo').textContent=F.length;
-  G=layout();drawGraph();graphSide();
+  G=layout();drawGraph();graphSide();plSources();if(M)plList();
   const h=location.hash.slice(1),hit=F.find(x=>hid(x.p)===h);
   if(hit)show(hit.p,{scroll:true});else show('AGENTS.md',{hash:false});
 }

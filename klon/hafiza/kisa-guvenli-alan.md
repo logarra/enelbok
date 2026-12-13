@@ -1,15 +1,16 @@
 ---
 tur: kural
-tarih: 2026-11-20
-kaynak: hata sonrası kullanıcının sözü
+tarih: 2026-10-30
+kaynak: kullanıcının sözü
 ---
-# Kısa video güvenli alanı
+# Dikey videoda güvenli alan
 
-9:16 dikey videoda:
-- Üstten %12 boş: başlık ve hesap adı buraya biner.
-- Alttan %22 boş: açıklama ve düğmeler buraya biner.
-- Sağdan %14 boş: beğeni ve yorum düğmeleri.
-- Altyazı güvenli alanın içinde, en fazla iki satır, satır başına en fazla 22 karakter.
+1080×1920'de bazı alanlar uygulamanın düğmeleri ve açıklamasıyla kaplanır:
 
-Neden: [[hata-2026-11-altyazi-tasmasi]]
-İlgili: [[ekran-yazisi]], [[tempo]]
+- Alt %20: açıklama ve ses bilgisi. Yazı girmez. Altyazı alttan %24'te durur.
+- Sağ %12: beğeni, yorum düğmeleri. Yazı girmez.
+- Üst %8: üst çubuk.
+
+Sahne motoru `--dikey` ile bunu kendisi yapar: kaynak kartı sol üste, üst çubuğun hemen altına (%15) çıkar; altyazı yukarı alınır; kamera geri çekilir; üstten bakışta saha döner, A aşağıdan yukarı hücum eder. Elle konum verilen yazı (etiket, başlık) bu alanlara taşmamalı: önizlemede kontrol et.
+
+Kaynak kartının kendisi: [[kaynak-ekranda]]. Ekran yazısının geri kalanı: [[ekran-yazisi]].

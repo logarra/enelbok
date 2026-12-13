@@ -1,13 +1,17 @@
-# Metin — _deneme (Kökçük: çay)
+# Metin — _deneme
 
-> Örnek içerik: model denemesi için sabit klip.
+> Model deneme klibi (`sistem/model-denemesi.md`). Her yeni modelle aynı kayıt kullanılır; metin ve sahne listesi değiştirilmez.
 
-Dünyada çaya iki ad var. [DUR]
+Konu: Penaltı noktasının uzaklığı
+Tür: kural
+Geçenler: IFAB Kural 1, 11 m, 12 yard, 16,5 m, 5,5 m, 9,15 m
 
-Karadan, kervanla gidenler "çay" dedi: Farsçada çay, Rusçada çay, Türkçede çay. [KAYNAK: Nişanyan Sözlük — çay]
+Penaltı noktası kaleden kaç metre?
 
-Denizden, gemiyle gidenler "te" dedi: İngilizce tea, Fransızca thé. [KAYNAK: Nişanyan Sözlük — çay]
+On bir. Kale çizgisinin tam ortasından on bir metre. [KAYNAK: IFAB Oyun Kuralları 2025/26 · Kural 1]
 
-İkisi de Çince. Sadece Çin'in iki ayrı limanından, iki ayrı söyleyişten çıktılar.
+Ama kural kitabı yanına bir ölçü daha yazıyor: on iki yarda. On iki yarda da aslında 10,97 metre. Yani iki ölçü arasında üç santim var. [KAYNAK: IFAB Oyun Kuralları 2025/26 · Kural 1]
 
-Bir dahaki kelimede görüşürüz.
+Sahadaki diğer ölçüler de aynı yerden geliyor: ceza sahası 16,5 metre, kale alanı 5,5 metre, santra yuvarlağı 9,15 metre. Hepsi yardayla yazılmış eski bir kural kitabının yuvarlanmış hali. [KAYNAK: IFAB Oyun Kuralları 2025/26 · Kural 1]
+
+Top sizde.

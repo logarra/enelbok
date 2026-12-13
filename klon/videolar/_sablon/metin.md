@@ -1,11 +1,15 @@
 # Metin — VIDEO_ADI
 
-## Bugün
+Konu:
+Tür:
+Geçenler:
 
-## Dün
+## Başlama düdüğü
 
-## Yol
+## Kural kitabı
 
-## Dönüş
+## Sahada
 
-Bir dahaki kelimede görüşürüz.
+## Uzatmalar
+
+Top sizde.

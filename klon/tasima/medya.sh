@@ -5,11 +5,11 @@
 #   bash tasima/medya.sh gonder  <video>   yerel → Drive
 #   bash tasima/medya.sh arsivle <video>   Drive'daki kopya tamsa yereldeki medyayı siler (onay ister)
 #
-# <video> klasör adıdır: 2026-12-yogurt
+# <video> klasör adıdır: 2026-12-presin-anatomisi
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
-DRIVE="${KLON_DRIVE:-drive:Kok/medya}"
+DRIVE="${KLON_DRIVE:-drive:Santra/medya}"
 komut="${1:-}"; video="${2:-}"
 
 if [ -z "$komut" ] || [ -z "$video" ]; then

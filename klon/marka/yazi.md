@@ -1,28 +1,30 @@
 # Yazı tipleri
 
-Hepsi Google Fonts'ta ücretsiz. Yeni cihaz kurulumu bunları kontrol eder (`tasima/yeni-cihaz.sh`).
+İki aile, ikisi de açık lisanslı (SIL OFL), ikisi de `npm install` ile `araclar/node_modules/@fontsource/` altına gelir. Sistemde kurulu olması gerekmez, internetten çekilmez.
 
-| Kullanım | Yazı tipi | Ağırlık | 1080p'de boyut |
+| Kullanım | Aile | Kalınlık | Nerede |
 |---|---|---|---|
-| Günün kelimesi | Fraunces | 700, SOFT 100 | 220 px |
-| Başlık kartı | Fraunces | 600 | 96 px |
-| Yabancı biçim (italik) | Fraunces Italic | 400 | 72 px |
-| Altyazı | Inter | 600 | 54 px |
-| Kaynak kartı | Inter | 500 | 34 px |
-| Harita yer adı | Inter | 600 | 40 px |
+| Başlık, sayı, skor | Barlow Condensed | 800 | `baslik`, `skor`, `istatistik` değerleri, `oyuncu` numarası, kapak |
+| Ara başlık, etiket | Barlow Condensed | 700 | Sahne başlıkları, saha etiketleri, kaynak kartı etiketi |
+| Gövde, altyazı | Barlow | 600 | Altyazı, kaynak metni, açıklamalar |
+| İnce bilgi | Barlow | 400 | Sadece eksen adları |
 
-## Özgün yazılar
-| Yazı | Yazı tipi |
+Neden: dar ve dik başlık stadyum tabelası gibi okunur; aynı ailenin geniş hali uzun cümlede yormaz. Türkçe karakterlerin hepsi var.
+
+## Boyutlar (1080p'de)
+| Ne | Boyut |
 |---|---|
-| Arap harfleri (Arapça, Farsça, Osmanlıca) | Noto Naskh Arabic |
-| Yunan | Noto Serif (Yunan harfleri dahil) |
-| Kiril | Noto Serif |
-| Ermeni | Noto Serif Armenian |
-| Göktürk | Noto Sans Old Turkic |
+| Açılış başlığı | 150–190 px |
+| Yazı kartı | 96–120 px |
+| Skor | 220 px |
+| Sahne başlığı | 60 px |
+| Saha etiketi | 40 px |
+| Altyazı | 50 px, dikeyde 56 px |
+| Kaynak kartı | 30 px, etiketi 22 px |
 
-Kural: özgün yazı her zaman altında transliterasyonla (`hafiza/yabanci-yazi.md`).
+Motor boyutları ekran yüksekliğine göre ölçekler (`px()` ve `--u`); 480p önizleme ile 1080p aynı görünür.
 
-## Satır ve boşluk
-- Altyazı en fazla iki satır.
-- Günün kelimesinin çevresinde kelime yüksekliği kadar boşluk.
-- Harf aralığı açılmaz, büyük harfle yazılmaz.
+## Kurallar
+- Cümle düzeni. Büyük harfle yazılmış cümle yok (`hafiza/ekran-yazisi.md`).
+- Sayılar Türkçe biçim: `4,1`, `47.312` (`hafiza/tarih-ve-skor-bicimi.md`).
+- Yazı tipleri yüklenmeden render başlamaz (`hafiza/hata-2026-12-font-yuklenmeden.md`).

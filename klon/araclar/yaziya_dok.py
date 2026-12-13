@@ -2,7 +2,7 @@
 """Konuşmayı kelime zamanlarıyla yazıya döker.
 
 Örnek:
-    python3 araclar/yaziya_dok.py medya/2026-12-yogurt/kesik.wav
+    python3 araclar/yaziya_dok.py medya/2026-12-presin-anatomisi/kesik.wav
 
 Çıktılar girdiyle aynı klasöre:
     yazi.json  {"dil", "sure", "bolumler": [{bas, son, metin}], "kelimeler": [{k, bas, son}]}

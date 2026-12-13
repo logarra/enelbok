@@ -1,51 +1,34 @@
 ---
 name: kisa-video
-description: Kök kanalının 60 saniyenin altındaki dikey kısa videosunu ("Kökçük") üretir. Tek kelime, tek şaşırtıcı bilgi, 9:16, güvenli alan kurallarıyla. Ses kaydı 2 dakikadan kısaysa ya da kullanıcı "kısa", "Kökçük", "shorts" dediğinde kullanılır. Uzun bir videodan kısa kesmek için de kullanılır.
+description: Bir ses kaydından Santra kanalının dikey kısa videosunu (60 saniye altı, 1080×1920) üretir. Uzun video tarifiyle aynı onay noktalarını kullanır; farkı dikey kadraj, güvenli alan, daha hızlı tempo ve tek soru-tek cevap yapısıdır. Kayıt 2 dakikadan kısaysa ya da kullanıcı "kısa", "shorts", "dikey" dediğinde kullanılır.
 ---
 
-# Kısa video (Kökçük)
+# Kısa video
 
-**Girdi:** `medya/<video>-kisa/ham.wav` ya da bir uzun videonun `kesik.wav`'ından seçilmiş aralık.
-**Çıktı:** `medya/<video>-kisa/render/son.mp4` (1080×1920)
+**Girdi:** `medya/<video>/ham.wav` (60 sn altı)
+**Çıktı:** `medya/<video>/render/son.mp4` (1080×1920)
 
-Uzun video tarifinden farkları: tek kelime, tek bilgi, bölüm yok, tempo daha hızlı, güvenli alan var. Üç onay noktası aynen geçerli.
+Adımlar uzun videoyla aynı: `skills/uzun-video/SKILL.md`. Üç onay noktası aynen geçerli. Sadece farklar:
 
-## 1. Hazırlık
-- Klasör: `videolar/<YYYY-AA-kelime>-kisa/` (`videolar/_sablon/`'dan).
-- `durum.md` varsa oku.
-- Uzun videodan kesiliyorsa: hangi aralığın kesileceğini sor. Kendin seçme.
+## Farklar
 
-## 2. Metin
-Kısa metin de metindir: köken iddiası varsa `[KAYNAK]` işareti ve doğrulama şart (`skills/metin-hazirla/SKILL.md`, adım 5). Kısa diye kaynak kartı atlanmaz (hafıza: `kaynak-ekranda`).
+**Klasör:** `videolar/YYYY-AA-kisa-konu` (hafıza: `dosya-adlari`). `sahneler.json`'da `"format": "kisa"`.
 
-## 3. Sessizlik kes — ONAY 1
+**Yapı:** bölüm yok. Tek soru (ilk 2 sn), tek cevap, kapanış. Başlık sahnesi yok; soru zaten başlık.
+
+**Tempo:** hareketsiz yazı en fazla 1,5 sn (hafıza: `tempo`). `sahne_kontrol.mjs` `format: kisa` görünce sınırı kendisi düşürür.
+
+**Kadraj:** her render komutuna `--dikey`:
 ```bash
-python3 araclar/sessizlik_kes.py medya/<video>-kisa/ham.wav
+node araclar/render.mjs videolar/<video> --dikey --onizleme
+node araclar/render.mjs videolar/<video> --dikey
 ```
-Dinlet. Onay gelmeden devam etme.
+Motor dikeyde kamerayı geri çeker, kaynak kartını ve altyazıyı güvenli alana taşır (hafıza: `kisa-guvenli-alan`). Elle konum verilen etiketleri önizlemede kontrol et.
 
-## 4. Sahne listesi — ONAY 2
-- İlk 1 saniyede günün kelimesi ekranda (hafıza: `acilis-kancasi`).
-- Görüntü en fazla 1,5 saniye aynı kalır (hafıza: `tempo`).
-- Bütün yazılar güvenli alanda (hafıza: `kisa-guvenli-alan`).
-- Kaynak kartı güvenli alanın içinde, sağ altta değil alt-ortada.
-- Son kare: kapanış cümlesi yazı olarak (hafıza: `kapanis-cumlesi`).
+**Sahne seçimi:** en fazla 6–8 sahne. `saha3d` ve `yazi` ağırlıklı. `istatistik` en fazla 3 çubuk; telefonda 6 çubuk okunmaz.
 
-Listeyi tablo olarak göster, onay al.
+**Kaynak:** kural aynı (hafıza: `kaynak-ekranda`). Kısa video diye kaynak kartı atlanmaz; 2,5 sn sınırı sahne sürelerini belirler.
 
-## 5. Görseller
-Bütçe kısa video için ayrı (hafıza: `gorsel-kredi-butcesi`). Uzun videodan kesiliyorsa o videonun görselleri yeniden kullanılır, yeni kredi harcanmaz.
+**Kapanış:** yine "Top sizde." Kısaltılmış `kapanis` sahnesi en az 2,5 sn.
 
-## 6. ONAY 3 — önizleme
-```bash
-python3 araclar/render.py videolar/<video>-kisa --onizleme --dikey
-```
-Önizlemeyi telefonda izlememi iste: altyazı ve kaynak kartı düğmelerin altına giriyor mu (hafıza: `hata-2026-11-altyazi-tasmasi`). Onay gelmeden son render alma.
-
-## 7. Son render ve kapanış
-```bash
-python3 araclar/render.py videolar/<video>-kisa --dikey
-```
-- `yayin.md`'ye tek başlık önerisi (kısa videoda 5 seçenek gerekmez, 2 yeter).
-- `bash tasima/medya.sh gonder <video>-kisa`
-- `durum.md`, commit, push.
+**Kapak:** kısa videoda kapak sahnesi yok.

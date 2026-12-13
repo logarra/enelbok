@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Santra sahne motoru</title>
+<!-- Yazı tipleri ve three.js yerel node_modules'tan: render internetsiz çalışır, her cihazda aynı çıkar. -->
+<link rel="stylesheet" href="../node_modules/@fontsource/barlow-condensed/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/barlow-condensed/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/barlow/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/barlow/600.css">
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js" } }</script>
+<style>
+html,body{margin:0;background:#0b0f14;color:#f4f1ea;font:16px Barlow,sans-serif}
+#onizle{display:none;gap:10px;align-items:center;padding:10px;flex-wrap:wrap}
+#onizle select,#onizle button{font:inherit;min-height:40px}
+#onizle input{flex:1;min-width:200px}
+</style>
+</head>
+<body>
+<div id="onizle">
+  <select id="sec"></select><button id="oynat">Oynat</button><input id="zaman" type="range" min="0" max="1000" value="0"><span id="saat">0,0 sn</span>
+</div>
+<div id="kap"></div>
+<script type="module">
+import { motorKur } from './motor.js';
+import { KATALOG } from './katalog.js';
+
+// render.mjs bu nesneyi kullanır.
+window.SAHNE = {
+  async baslat(o) { window.M = await motorKur(document.getElementById('kap'), { ...o, katalog: KATALOG }); return true; },
+  hazirla: (s, o) => window.M.hazirla(s, o),
+  kare: t => window.M.kare(t),
+  ornekler: () => Object.values(KATALOG).map(m => m.bilgi.ornek),
+};
+window.HAZIR = true;
+
+// Canlı önizleme: sayfa.html?video=videolar/<video>  ya da  sayfa.html?ornekler
+const q = new URLSearchParams(location.search);
+if (q.has('video') || q.has('ornekler')) {
+  const sahneler = q.has('video')
+    ? (await (await fetch(`../../${q.get('video')}/sahneler.json`)).json()).sahneler
+    : window.SAHNE.ornekler();
+  document.getElementById('onizle').style.display = 'flex';
+  await window.SAHNE.baslat({ gen: 960, yuk: 540 });
+  const sec = document.getElementById('sec'), z = document.getElementById('zaman'), saat = document.getElementById('saat');
+  sahneler.forEach((s, i) => sec.add(new Option(`${s.id || i + 1} · ${s.tur}`, i)));
+  let s = null, sure = 1, t = 0, oynuyor = false, son = 0;
+  const ciz = () => { window.SAHNE.kare(t); z.value = String(t / sure * 1000); saat.textContent = t.toFixed(1).replace('.', ',') + ' sn'; };
+  const yukle = async i => { s = sahneler[i]; sure = (s.son ?? 4) - (s.bas ?? 0); t = 0; await window.SAHNE.hazirla(s, { bas: s.bas ?? 0 }); ciz(); };
+  sec.onchange = () => yukle(+sec.value);
+  z.oninput = () => { t = z.value / 1000 * sure; ciz(); };
+  document.getElementById('oynat').onclick = () => { oynuyor = !oynuyor; son = performance.now(); };
+  const dongu = n => { if (oynuyor) { t = (t + (n - son) / 1000) % sure; son = n; ciz(); } requestAnimationFrame(dongu); };
+  await yukle(0); requestAnimationFrame(dongu);
+}
+</script>
+</body>
+</html>

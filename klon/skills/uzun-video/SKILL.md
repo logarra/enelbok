@@ -1,6 +1,6 @@
 ---
 name: uzun-video
-description: Bir ses kaydından Kök kanalının uzun videosunu (8–12 dk, "Kelime yolculuğu") baştan sona üretir. Sessizlik kesme, dinletme, sahne listesi, görsel üretim, önizleme ve son render adımlarını üç onay noktasıyla yürütür. Kullanıcı "bu sesi videoya çevir" dediğinde ve kayıt 2 dakikadan uzunsa kullanılır.
+description: Bir ses kaydından Santra kanalının uzun videosunu (8–15 dk) baştan sona üretir. Sessizlik kesme, dinletme, konuya göre sahne listesi, kodla çizilen sahnelerin önizlemesi ve son render adımlarını üç onay noktasıyla yürütür. Kullanıcı "bu sesi videoya çevir" dediğinde ve kayıt 2 dakikadan uzunsa kullanılır.
 ---
 
 # Uzun video
@@ -8,74 +8,88 @@ description: Bir ses kaydından Kök kanalının uzun videosunu (8–12 dk, "Kel
 **Girdi:** `medya/<video>/ham.wav`
 **Çıktı:** `medya/<video>/render/son.mp4`, `videolar/<video>/sahneler.json`, güncel `durum.md`
 
-Bu tarifte üç onay noktası var. Hiçbirini atlama.
+Bu tarifte üç onay noktası var. Hiçbirini atlama. Görsel üretilmez: her kare `araclar/sahne/` altındaki kodla çizilir (hafıza: `kod-disi-gorsel-yok`).
 
 ## 0. Hazırlık
-1. Video klasörü yoksa `videolar/_sablon/`'u `videolar/<YYYY-AA-kelime>/` olarak kopyala (hafıza: `dosya-adlari`).
+1. Video klasörü yoksa `videolar/_sablon/`'u `videolar/<YYYY-AA-konu>/` olarak kopyala (hafıza: `dosya-adlari`).
 2. Varsa `durum.md`'yi oku ve "Sıradaki adım"dan başla.
-3. Gerekenleri kontrol et: `ffmpeg -version`, görsel üretim yolu (`sistem/model-farklari.md`). Biri yoksa dur ve söyle (hafıza: `gorsel-araci-yoksa-dur`).
+3. Gerekenleri kontrol et: `ffmpeg -version`, `node --version`, `ls araclar/node_modules/three`. Biri yoksa dur ve söyle: `bash tasima/yeni-cihaz.sh` (hafıza: `sahne-yoksa-dur`).
 
 ## 1. Metin
-`videolar/<video>/metin.md` yoksa önce `skills/metin-hazirla/SKILL.md`'yi uygula. Sahneler metindeki `[KAYNAK: …]` işaretlerine dayanır.
+`videolar/<video>/metin.md` yoksa önce `skills/metin-hazirla/SKILL.md`'yi uygula. Konunun türü ve kaynak işaretleri oradan gelir.
 
 ## 2. Sessizliği kes
 ```bash
 python3 araclar/sessizlik_kes.py medya/<video>/ham.wav
 ```
-Ayarlar araçta varsayılan (hafıza: `sessizlik-ayari`). Metinde `[DUR]` işaretleri varsa her birinin zamanını ham kaydın `yazi.json`'ından bul ve `--koru <saniye>` olarak ekle. Çıktı: `medya/<video>/kesik.wav` ve `medya/<video>/kesimler.json`.
+Metinde `[DUR]` varsa her birinin zamanını ham kaydın `yazi.json`'ından bul, `--koru <saniye>` ekle. Çıktı: `kesik.wav`, `kesimler.json`.
 
 ## 3. ONAY 1 — bana dinlet
-Kesik sesi dinlet. Kesim sayısını, süre değişimini ve şüpheli kesimleri söyle (hafıza: `dinlemeden-devam-yok`). "Tamam" gelmeden devam etme. `durum.md`'ye "Bekleyen onay: kesim" yaz.
+Kesik sesi dinlet. Kesim sayısını, süre değişimini, korunan duraklamaları söyle (hafıza: `dinlemeden-devam-yok`). "Tamam" gelmeden devam etme. `durum.md`: "Bekleyen onay: kesim".
 
 ## 4. Kelime zamanları
 ```bash
 python3 araclar/yaziya_dok.py medya/<video>/kesik.wav
 ```
-Kesik ses üzerinden yeniden yazıya dök; sahne zamanları bu dosyadan çıkar.
+Kesik ses üzerinden yeniden yazıya dök. Sahne zamanları ve altyazı (`yazi.srt`) bu dosyadan çıkar.
 
 ## 5. Sahne listesi
-`videolar/<video>/sahneler.json`'ı kur. Her sahne:
+`videolar/<video>/sahneler.json`'ı kur:
 
 ```json
-{ "id": "s04", "bas": 41.2, "son": 45.0, "tur": "gorsel", "dosya": "gorsel/s04.png",
-  "yazi": "qahwa", "kaynak": "Nişanyan Sözlük — kahve", "prompt": "..." }
+{
+  "video": "2026-12-presin-anatomisi",
+  "format": "uzun",
+  "konu": "taktik",
+  "sahneler": [
+    { "id": "s04", "tur": "taktik", "bas": 41.2, "son": 52.0, "A": "4-3-3", "B": "4-4-2",
+      "ses": "Topu kaybettiği anda üç oyuncu birden basıyor." }
+  ]
+}
 ```
 
-Sahne türleri: `kelime` (boş sayfada günün kelimesi), `gorsel` (üretilecek illüstrasyon), `harita`, `pasaport`, `yazi` (sadece metin), `kurtcuk`.
+Sahneyi seçerken:
+- Önce konunun türüne bak; o türün ağırlıklı sahnelerinden başla (hafıza: `konu-turleri`). Sahnelerin alanları: `araclar/sahne/KATALOG.md`.
+- Her cümle için sor: bu cümle sahada gösterilebilir mi? Gösterilebiliyorsa `saha3d` ya da `taktik`. Rakamsa `istatistik`. Tarihse `zaman`. Sadece bir fikirse `yazi`.
+- İlk sahne kanca (hafıza: `acilis-kancasi`), son sahne `kapanis` (hafıza: `kapanis-cumlesi`).
+- Saha yönü: A soldan sağa (hafıza: `saha-yonu`). Kamera: `kamera-kurallari`.
+- Hareketsiz yazı en fazla 4 sn (hafıza: `tempo`). 7 kelime (hafıza: `ekran-yazisi`).
+- Metindeki her `[KAYNAK]` o cümlenin sahnesinde `kaynak` alanı olur, en az 2,5 sn (hafıza: `kaynak-ekranda`).
+- Gerçek kulüp rengi: `kulup-renkleri`. Oyuncu: `oyuncu-gosterimi`.
+- Bir cümle hiçbir sahneyle gösterilemiyorsa dur (hafıza: `sahne-yoksa-dur`).
 
-Kurallar:
-- Görüntü en fazla 4 saniye aynı kalır (hafıza: `tempo`).
-- Metindeki her `[KAYNAK]` bir kaynak kartı olur, en az 2,5 saniye (hafıza: `kaynak-ekranda`).
-- "Yol" bölümünde en az bir harita (hafıza: `harita-kurallari`), "Dönüş" bölümünde pasaport (hafıza: `pasaport-sayfasi`).
-- Yazılar 7 kelimeyi geçmez (hafıza: `ekran-yazisi`), yabancı yazılar transliterasyonlu (hafıza: `yabanci-yazi`).
-- `gorsel` sahnelerinin prompt'ları `marka/gorsel-promptlari.md` kalıplarından.
+Sonra kontrol et:
+```bash
+node araclar/sahne_kontrol.mjs videolar/<video>
+```
+Hata kalmayana kadar düzelt. Uyarıları ONAY 2'de söyle.
 
 ## 6. ONAY 2 — sahne listesini göster
-Tablo olarak göster: zaman, tür, ekrandaki yazı, kaynak, üretilecek görsel sayısı ve tahmini kredi. Onay gelmeden görsel üretme.
-
-## 7. Görselleri üret
-- Sadece `gorsel` ve `kurtcuk` sahneleri üretilir; harita ve pasaport render aracıyla çizilir, kredi harcamaz.
-- Her üretimden sonra: `python3 araclar/kredi.py ekle videolar/<video> <miktar> "<sahne id>"`
-- Her beş görselde bir: `python3 araclar/kredi.py durum videolar/<video>`. Komut 2 ile çıkarsa bütçe aşılacak demektir: dur, sor (hafıza: `gorsel-kredi-butcesi`).
-- Görseller `medya/<video>/gorsel/` altına.
-- `durum.md`'de kaçıncı görselde olduğunu güncel tut; iş yarıda kalırsa başka cihazda buradan devam edilir.
-
-## 8. ONAY 3 — önizleme
+Tablo olarak göster: zaman, tür, ekrandaki yazı, kaynak, kamera. En üstte konunun türü. Kullanıcı tek bir sahneyi görmek isterse:
 ```bash
-python3 araclar/render.py videolar/<video> --onizleme
+node araclar/render.mjs videolar/<video> --kare s04@2.5
 ```
-480p önizleme `medya/<video>/render/onizleme.mp4`. Bana izlet. Notlarımı al:
-- O videoya özel olanları `durum.md`'ye yaz.
+Canlı bakmak isterse: `node araclar/onizle.mjs videolar/<video>`, tarayıcıda açılan sayfada sahne sahne oynatılır.
+
+Onay gelmeden render alma.
+
+## 7. ONAY 3 — önizleme
+```bash
+node araclar/render.mjs videolar/<video> --onizleme
+```
+480p, 15 kare/sn: `medya/<video>/render/onizleme.mp4`. İzlet. Notları al:
+- O videoya özel olanları `durum.md`'ye yaz ("burası soluk kalmış" gibi).
 - Kural gibi duranlar için sor: "Bunu hafızaya alayım mı?" (`AGENTS.md`, bölüm 6).
+- Tek sahne düzeltildiyse sadece onu render et: `--sahne s07 --onizleme`.
 
-## 9. Son render
+## 8. Son render
 ```bash
-python3 araclar/render.py videolar/<video>
+node araclar/render.mjs videolar/<video>
 ```
-Ses seviyeleri araçta (hafıza: `ses-seviyesi`). Çıktı: `medya/<video>/render/son.mp4`.
+1080p, 30 kare/sn, −14 LUFS (hafıza: `render-ayarlari`, `ses-seviyesi`). Çıktı: `medya/<video>/render/son.mp4`.
 
-## 10. Kapat
-- Başlık ve kapak için `skills/baslik-kapak/SKILL.md`.
+## 9. Kapat
+- Başlık, kapak, açıklama: `skills/baslik-kapak/SKILL.md`.
 - `bash tasima/medya.sh gonder <video>` ile medyayı Drive'a gönder.
 - `durum.md`: bütün adımlar işaretli, "Sıradaki adım: yayın (kullanıcı)".
-- Commit + push. Yüklemeyi ben yaparım.
+- Commit + push. Yüklemeyi kullanıcı yapar.

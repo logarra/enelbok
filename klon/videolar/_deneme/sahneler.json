@@ -1,14 +1,27 @@
 {
   "video": "_deneme",
   "format": "kisa",
-  "ses": "kesik.wav",
+  "konu": "kural",
+  "not": "Model deneme klibi. Kesik ses 33 sn. Render: --dikey.",
   "sahneler": [
-    { "id": "s01", "bas": 0.0, "son": 1.4, "tur": "kelime", "yazi": "çay" },
-    { "id": "s02", "bas": 1.4, "son": 2.8, "tur": "kelime", "yazi": "tea" },
-    { "id": "s03", "bas": 2.8, "son": 5.6, "tur": "harita", "duraklar": ["Çin", "İran", "Anadolu"],
-      "kaynak": "Nişanyan Sözlük — çay" },
-    { "id": "s04", "bas": 5.6, "son": 8.4, "tur": "harita", "duraklar": ["Çin", "Hollanda", "İngiltere"],
-      "kaynak": "Nişanyan Sözlük — çay" },
-    { "id": "s05", "bas": 8.4, "son": 10.0, "tur": "yazi", "yazi": "Bir dahaki kelimede görüşürüz." }
+    { "id": "s01", "tur": "yazi", "bas": 0, "son": 1.5, "yazi": "Penaltı noktası kaç metre?", "vurgu": "kaç" },
+    { "id": "s02", "tur": "saha3d", "bas": 1.5, "son": 9.0, "ses": "On bir. Kale çizgisinin tam ortasından on bir metre.",
+      "top": { "x": 94, "y": 34 },
+      "oklar": [{ "yol": [[105, 34], [94.4, 34]], "bas": 1.0, "son": 2.4 }],
+      "etiketler": [{ "x": 99.5, "y": 34, "yazi": "11 m", "bas": 2.4 }],
+      "kamera": [{ "t": 0, "tip": "kale-arkasi", "hedef": [96, 34], "mesafe": 0.45 }],
+      "kaynak": "IFAB Oyun Kuralları 2025/26 · Kural 1" },
+    { "id": "s03", "tur": "yazi", "bas": 9.0, "son": 10.5, "yazi": "12 yarda = 10,97 m", "vurgu": "10,97" },
+    { "id": "s04", "tur": "saha3d", "bas": 10.5, "son": 21.0, "ses": "Yani iki ölçü arasında üç santim var.",
+      "top": { "x": 94, "y": 34 },
+      "vurgular": [{ "tur": "halka", "x": 94, "y": 34, "bas": 0.4 }, { "tur": "alan", "x1": 88.5, "y1": 13.84, "x2": 105, "y2": 54.16, "bas": 4.0 }],
+      "etiketler": [{ "x": 94, "y": 34, "h": 2, "yazi": "3 cm fark", "bas": 1.0, "son": 4.0 }, { "x": 90, "y": 34, "yazi": "Ceza sahası 16,5 m", "bas": 4.4 }],
+      "kamera": [{ "t": 0, "tip": "kale-arkasi", "hedef": [95, 34], "mesafe": 0.4 }, { "t": 3.6, "tip": "ust", "hedef": [95, 34], "mesafe": 0.4 }],
+      "kaynak": "IFAB Oyun Kuralları 2025/26 · Kural 1" },
+    { "id": "s05", "tur": "istatistik", "bas": 21.0, "son": 30.0, "ses": "Ceza sahası 16,5 metre, kale alanı 5,5 metre, santra yuvarlağı 9,15 metre.",
+      "baslik": "Sahanın ölçüleri", "birim": " m",
+      "ogeler": [{ "ad": "Kale alanı", "deger": 5.5 }, { "ad": "Santra yayı", "deger": 9.15 }, { "ad": "Penaltı", "deger": 11, "vurgu": true }],
+      "kaynak": "IFAB Oyun Kuralları 2025/26 · Kural 1" },
+    { "id": "s06", "tur": "kapanis", "bas": 30.0, "son": 33.0, "yazi": "Top sizde." }
   ]
 }

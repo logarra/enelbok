@@ -1,13 +1,13 @@
 ---
 tur: bilgi
-tarih: 2026-09-14
+tarih: 2026-09-02
 kaynak: kullanıcının sözü
 ---
-# Kime anlatıyoruz
+# Videolar kime anlatılıyor
 
-- Dile meraklı ama dilbilimci olmayan, 18–35 yaş arası izleyici.
-- Lisede edebiyat dersinden sıkılmış ama kelimelerin hikâyesini sevmiş biri.
-- Akademisyene değil, akşam yemeğinde "biliyor musun, kahve aslında…" diye anlatacak kişiye.
-- Bu yüzden terimler açıklanır ([[terim-kullanimi]]), ama izleyici küçümsenmez. Kaynağın gösterilmesi de bu saygının parçası: [[kaynak-ekranda]].
+Maç izleyen ama kuralı yarım bilen, taktik konuşulunca "4-3-3 ile 4-2-3-1 arasındaki fark ne ki" diyen insan. Yaşı 16 ile 45 arası, çoğu telefondan izliyor.
 
-İlgili: `marka/ses-tonu.md`
+- Futbolu sevdiğini varsay, bildiğini varsayma. Bir terimi açıklamadan kullanma: [[terim-kullanimi]].
+- İzleyici bir takımı tutuyor; kanal tutmuyor: [[tarafsizlik]].
+- Telefonda izlendiği için ekran yazısı büyük ve az: [[ekran-yazisi]].
+- Taktik videosunu antrenör de izlesin isteriz ama ona göre yazmayız. Antrenöre yeni bir şey söyleyemiyorsak bile izleyiciye açık anlatmış olalım.

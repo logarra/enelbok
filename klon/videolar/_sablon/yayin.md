@@ -1,6 +1,6 @@
 # Yayın — VIDEO_ADI
 
-Planlanan: YYYY-AA-GG SS:DD
+Planlanan:
 
 ## Başlık seçenekleri
 1.
@@ -20,6 +20,7 @@ Seçilen:
 
 ## Açıklama
 
+00:00 Başlama düdüğü
 
 ## Kaynaklar
-
+-

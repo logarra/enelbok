@@ -1,15 +1,17 @@
 ---
 tur: kural
-tarih: 2026-09-28
+tarih: 2026-09-10
 kaynak: kullanıcının sözü
 ---
-# Dört bölümlü anlatım
+# Uzun videonun dört bölümü
 
-Her uzun video bu dört bölümden oluşur. Metin hazırlanırken bölümler `## Bugün` gibi başlıklarla işaretlenir.
+Konu ne olursa olsun uzun video dört bölümdür. Bölüm adları açıklamadaki bölüm listesinde de böyle geçer.
 
-1. **Bugün** — Kelimenin bugünkü kullanımı, şaşırtıcı kanca ([[acilis-kancasi]]).
-2. **Dün** — En eski bilinen biçimi ve anlamı. Kaynak kartı şart ([[kaynak-ekranda]]).
-3. **Yol** — Hangi dillerden, hangi yollardan geçti. Harita sahnesi ([[harita-kurallari]]).
-4. **Dönüş** — Pasaport sahnesi ([[pasaport-sayfasi]]), kelimenin akrabaları, kapanış ([[kapanis-cumlesi]]).
+1. **Başlama düdüğü** (ilk 30–60 sn): Sahada bir an ve bir soru. Konu ofsaytsa tartışmalı bir pozisyon, transferse imzanın atıldığı gün, bir maçsa o maçın kırılma dakikası: [[acilis-kancasi]].
+2. **Kural kitabı**: Konuyu anlamak için bilinmesi gereken temel. Kural konusunda kural metni, taktikte dizilişin mantığı, oyuncuda kariyerin kısa özeti, maçta öncesi.
+3. **Sahada**: Asıl anlatım. Örnekler, pozisyonlar, rakamlar. Videonun yarısından fazlası burada geçer ve en çok `saha3d`, `taktik`, `istatistik` sahnesi buradadır: [[konu-turleri]].
+4. **Uzatmalar**: Bugün ne anlama geliyor, hâlâ tartışılan ne. Sonra kapanış: [[kapanis-cumlesi]].
 
-Bölüm süreleri kabaca: %15, %25, %40, %20. Sahte Kök dizisinde "Dün" yerine "Söylenen" ve "Gerçek" bölümleri gelir ([[halk-etimolojisi]]).
+Kısa videoda bölüm yok: tek soru, tek cevap, kapanış.
+
+Ses kaydında bölümler belli değilse ajan metni bu dört bölüme göre işaretler ve kullanıcıya gösterir: `skills/metin-hazirla/SKILL.md`.

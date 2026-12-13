@@ -4,51 +4,54 @@ Oturum başında yalnızca bu dosya okunur. Her not için tek satır: notun adı
 
 Not eklemek, silmek, birleştirmek: `AGENTS.md`, bölüm 6. Kontrol: `python3 araclar/hafiza_kontrol.py`.
 
-Not sayısı: 33 · Son güncelleme: 2026-12-09
+Not sayısı: 36 · Son güncelleme: 2026-12-08
 
 ## Kimlik ve üslup
 - [[kitle]] — Videolar kime anlatılıyor
-- [[terim-kullanimi]] — Dilbilim terimleri nasıl kullanılır
-- [[anlatim-iskeleti]] — Uzun videonun dört bölümü: Bugün, Dün, Yol, Dönüş
-- [[acilis-kancasi]] — İlk 5 saniye nasıl açılır
-- [[kapanis-cumlesi]] — Videolar hangi cümleyle biter
-- [[sevmediklerim]] — Sevmediğim şeyler (stok görsel, bağıran başlık, abone çağrısı…)
+- [[terim-kullanimi]] — Terimler ilk geçtiğinde açıklanır
+- [[anlatim-iskeleti]] — Uzun videonun dört bölümü: Başlama düdüğü, Kural kitabı, Sahada, Uzatmalar
+- [[acilis-kancasi]] — İlk 5 saniye: sahada bir an ve bir soru
+- [[kapanis-cumlesi]] — Her video "Top sizde." ile biter
+- [[sevmediklerim]] — Bağıran başlık, abone çağrısı, yapay zekâ yüzü, dönen kamera…
+- [[tarafsizlik]] — Kanal takım tutmaz; yorum ve bilgi ayrı
 
-## İçerik doğruluğu
-- [[kaynak-ekranda]] — Köken söylüyorsam kaynağı ekranda: kaynak kartının biçimi ve süresi
-- [[emin-degilsek-soyle]] — Kesin olmayan köken "kesin değil" diye söylenir
-- [[guvenilir-sozlukler]] — Hangi sözlüklere, hangi sırayla bakılır
-- [[halk-etimolojisi]] — Uydurma kökenler nasıl ele alınır (Sahte Kök dizisi)
-- [[tarih-verme]] — Yüzyıl mı, kesin yıl mı
+## Konu ve doğruluk
+- [[konu-turleri]] — Kayıttan konu türü nasıl anlaşılır, hangi türde hangi sahneler
+- [[kaynak-ekranda]] — Rakam, kural, tarih söylüyorsam kaynağı ekranda: kartın biçimi ve süresi
+- [[emin-degilsek-soyle]] — Kaynaklar uyuşmuyorsa ikisi de söylenir
+- [[guvenilir-kaynaklar]] — IFAB, maç raporu, KAP; Transfermarkt bir tahmindir
+- [[soylenti-etiketi]] — Resmî açıklaması olmayan haber söylenti diye söylenir
+- [[tarih-ve-skor-bicimi]] — 2–1, 45+2', 14 Mayıs 2005, 4,1
 
-## Görsel dil
-- [[renk-paleti]] — Kökboya, çivit, cehri, kâğıt, mürekkep
-- [[ekran-yazisi]] — Karede en fazla 7 kelime, yazı tipleri
-- [[yabanci-yazi]] — Özgün yazı her zaman transliterasyonla
-- [[kurtcuk-cizimi]] — Maskot Kurtçuk nasıl çizilir
-- [[kurtcuk-yon]] — Kurtçuk okuma yönünde sürünür
-- [[pasaport-sayfasi]] — İmza sahnesi: kelime pasaportu ve mühürler
-- [[harita-kurallari]] — Göç haritası nasıl çizilir
-- [[tempo]] — Görüntü en fazla kaç saniye aynı kalır
+## Görsel dil (hepsi kodla)
+- [[kod-disi-gorsel-yok]] — Her kare three.js ile çizilir; üretilmiş görsel, stok, maç görüntüsü yok
+- [[sahne-yoksa-dur]] — Katalogda karşılığı olmayan şey için dur, sor
+- [[saha-yonu]] — A her zaman soldan sağa hücum eder
+- [[oyuncu-gosterimi]] — Piyon ve numara; yüz yok
+- [[kulup-renkleri]] — Ana renk olur, arma ve logo olmaz
+- [[kamera-kurallari]] — Sahne başına tek hareket; konuya göre açı
+- [[ekran-yazisi]] — Karede en fazla 7 kelime, Barlow Condensed ve Barlow
+- [[istatistik-grafikleri]] — En fazla 6 çubuk, sıfırdan başlar
+- [[tempo]] — Hareketsiz yazı en fazla 4 sn, kısada 1,5 sn
 - [[kisa-guvenli-alan]] — Dikey videoda yazının girmeyeceği alanlar
+
+## Render
+- [[belirlenim]] — Aynı sahneler.json, aynı kareler
+- [[render-ayarlari]] — Çözünürlük, kare hızı, kalite
 
 ## Ses
 - [[sessizlik-ayari]] — Sessizlik kesme eşiği ve payı
 - [[dinlemeden-devam-yok]] — Kesilmiş ses dinletilmeden sahneye geçilmez
-- [[ses-seviyesi]] — LUFS, müzik ve efekt seviyeleri
-- [[muzik-motifi]] — Kanalın tek müziği: üç notalık Kök motifi
+- [[ses-seviyesi]] — −14 LUFS
+- [[muzik]] — Konuşmanın altında müzik yok, marş asla
 
-## Üretim ve bütçe
-- [[gorsel-kredi-butcesi]] — Video başına en fazla kaç kredi
-- [[gorsel-araci-yoksa-dur]] — Görsel aracı yoksa başka yoldan üretme
-- [[dosya-adlari]] — Klasör ve dosya adlandırma
-
-## Yayın
+## Yayın ve düzen
 - [[baslik-kalibi]] — Başlık kuralları
 - [[kapak-kalibi]] — Kapak kuralları
 - [[yayin-takvimi]] — Hangi gün, hangi saat
+- [[dosya-adlari]] — Klasör ve dosya adlandırma
 
 ## Hatalar (bir daha olmasın)
-- [[hata-2026-10-kitap-dil-etiketi]] — "Kitap" Farsça diye etiketlendi; dil etiketi iki kaynakla
-- [[hata-2026-11-altyazi-tasmasi]] — Kökçük altyazısı düğmelerin altına girdi
-- [[hata-2026-12-font-eksik]] — Laptopta yazı tipi yoktu, render yedek yazıyla çıktı
+- [[hata-2026-10-ters-saha]] — Takım bir sahneden ötekine yön değiştirdi
+- [[hata-2026-11-skor-yanlis]] — Skor tabelası olaylarla uyuşmadı
+- [[hata-2026-12-font-yuklenmeden]] — İlk kareler yedek yazı tipiyle çıktı

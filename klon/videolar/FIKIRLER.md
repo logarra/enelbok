@@ -1,24 +1,28 @@
-# Kelime havuzu
+# Fikir listesi
 
-Sıradaki kelimeler. Bu bir fikir listesi; hafıza değil, kural değil. Köken araştırması yapılmadan sıraya girmez.
+Konuyu ben seçerim; bu liste aklıma gelenleri unutmamak için. Ajan buradan konu seçmez, sadece "sıradaki ne olabilir" diye sorarsam listeyi gösterir. Türler: `hafiza/konu-turleri.md`.
 
 ## Yapıldı
-- kitap — 2026-10 (bkz. `hafiza/hata-2026-10-kitap-dil-etiketi.md`)
-- çorap — 2026-11, Kökçük
-- kahve — 2026-11 → `videolar/2026-11-kahve/`
-- pazar — 2026-12
+- [x] Penaltı kuralı (kural) — 2026-10
+- [x] Ofsayt (kural) — 2026-11 → `videolar/2026-11-ofsayt`
 
-## Sürüyor
-- yoğurt → `videolar/2026-12-yogurt/`
+## Devam ediyor
+- [ ] Presin anatomisi (taktik) → `videolar/2026-12-presin-anatomisi`
 
 ## Sırada
-- şeker
-- domates
-- köşk (giden ve "kiosk" olarak dönen bir başka kelime mi? araştır)
-- pijama
-- tablet
-- kayık
+| Konu | Tür | Not |
+|---|---|---|
+| El pozisyonu: kol ne zaman "doğal değil"? | kural | Kural 12. Son yıllarda çok değişti; sürüm sürüm |
+| Ters ayaklı kanat neden içeri keser? | taktik | `saha3d` ile iki koşu yan yana |
+| Üçlü savunma geri mi döndü? | taktik | 3-4-2-1 ve 4-3-3 `taktik` sahnesinde |
+| Bir sezonda en çok gol atılan dakikalar | veri | Kaynak: lig maç raporları. En fazla 6 çubuk |
+| Transfer bedeli nasıl hesaplanır, bonuslar ne? | gündem | KAP örnekleri. Söylenti ayrımı |
+| Kaleciler penaltıda neden hep bir tarafa atlar? | veri | Kaynak bulunmazsa yapılmaz |
+| Ofsayt kuralının ilk 50 yılı | kulüp ve tarih | Ofsayt videosunun devamı olabilir |
+| Bir maçın 90 dakikası: tek maçı baştan sona | maç | Hangi maç olacağına ben karar vereceğim |
 
-## Sahte Kök için
-- İstanbul ve "İslambol" anlatısı
-- Kullanıcı yorumlarından gelen öneriler buraya; önce araştır, sonra sor.
+## Kısa video fikirleri
+- Penaltı noktası kaç metre? (`videolar/_deneme`)
+- Korner bayrağı neden sökülemez?
+- Kaleci topu elinde kaç saniye tutabilir?
+- Santra vuruşundan doğrudan gol olur mu?

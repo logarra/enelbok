@@ -1,13 +1,13 @@
 ---
-tur: tercih
-tarih: 2026-10-01
-kaynak: kullanıcının sözü — ikinci kez söylendi, not alındı
+tur: kural
+tarih: 2026-09-24
+kaynak: kullanıcının sözü
 ---
-# Görsel değişim aralığı
+# Görüntü en fazla kaç saniye aynı kalır
 
-- Uzun videoda görüntü en fazla 4 saniye aynı kalır. Değişim için yeni görsel şart değil: yakınlaşma, yeni bir mühür, yolun ilerlemesi de sayılır.
-- Kısa videoda bu süre 1,5 saniye.
-- Kaynak kartı ekrandayken arka plan değişebilir, kart sabit kalır ([[kaynak-ekranda]]).
-- Anlatı yavaşladığında görüntü hızlanmaz; tempo konuşmayı izler.
+- Hareketsiz yazı sahnesi (`yazi`, `baslik`) uzun videoda en fazla 4 sn, kısa videoda en fazla 1,5 sn.
+- Hareketli sahneler (`saha3d`, `taktik`, `zaman`, `istatistik`) daha uzun olabilir ama 25 sn'yi geçen sahne ikiye bölünür; ikincisinde kamera ya da vurgu değişir.
+- Kaynak kartı olan sahne en az 2,5 sn sürer: [[kaynak-ekranda]].
+- Sahneler arasında boşluk ya da çakışma olmaz. Sahne bir cümlenin ortasında bitmez; kelime zamanları `yazi.json`'dan alınır.
 
-İlgili: [[sessizlik-ayari]], [[kisa-guvenli-alan]]
+Kamera hareketi sayılır mı: sayılmaz, hareketsiz yazının üstünde kamera kaydırmak süreyi uzatmaz. Kamera: [[kamera-kurallari]].

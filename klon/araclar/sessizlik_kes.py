@@ -4,7 +4,7 @@
 Varsayılan ayarlar hafiza/sessizlik-ayari.md ile aynıdır; değiştirmeden önce kullanıcıya sor.
 
 Örnek:
-    python3 araclar/sessizlik_kes.py medya/2026-12-yogurt/ham.wav
+    python3 araclar/sessizlik_kes.py medya/2026-12-presin-anatomisi/ham.wav
     python3 araclar/sessizlik_kes.py ham.wav --koru 83.4 --koru 212.0
 
 Çıktılar girdiyle aynı klasöre yazılır:
@@ -63,7 +63,7 @@ def tutulacaklar(sure, sessizlikler, pay, koru):
 
 
 def main():
-    p = argparse.ArgumentParser(description="Sessizlikleri keser (Kök kanalı ayarlarıyla).")
+    p = argparse.ArgumentParser(description="Sessizlikleri keser (Santra kanalı ayarlarıyla).")
     p.add_argument("ses", type=Path, help="ham ses dosyası (wav)")
     p.add_argument("--esik", type=float, default=ESIK_DB, help=f"dB, varsayılan {ESIK_DB}")
     p.add_argument("--en-kisa", type=float, default=EN_KISA, help=f"saniye, varsayılan {EN_KISA}")

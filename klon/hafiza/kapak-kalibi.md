@@ -1,13 +1,13 @@
 ---
 tur: kural
-tarih: 2026-10-15
+tarih: 2026-10-04
 kaynak: kullanıcının sözü
 ---
-# Kapak kalıbı
+# Kapak kuralları
 
-- Kapakta en fazla 3 kelime. Biri her zaman günün kelimesi, kökboya kırmızısı ve kapağın en büyük öğesi.
-- Tek bir nesne (kahve fincanı, yoğurt kâsesi) ve kenardan bakan Kurtçuk ([[kurtcuk-cizimi]]).
-- Zemin kâğıt rengi ya da çivit; ikisi birden değil ([[renk-paleti]]).
-- Her video için 3 kapak fikri, ben seçerim. Kapak görselleri bütçeden düşer ([[gorsel-kredi-butcesi]]).
-
-İlgili: [[baslik-kalibi]], [[sevmediklerim]]
+- En fazla 3 kelime, solda, Barlow Condensed 800. `sahne_kontrol.mjs` fazlasını hata sayar.
+- Bir kelime projektör sarısı olabilir.
+- Sağda tek 3B nesne: penaltı noktasında top (varsayılan), kale ya da üstten saha.
+- Zemin gece. Yüz, ok, daire, ünlem yok: [[sevmediklerim]].
+- Kapak başlığı tekrar etmez; başlığın sormadığı şeyi söyler: [[baslik-kalibi]].
+- Kapak da kodla çizilir: `sahneler.json`'daki `kapak` sahnesi `render.mjs --kapak` ile PNG olur ([[kod-disi-gorsel-yok]]).

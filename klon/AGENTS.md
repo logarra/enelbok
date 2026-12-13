@@ -1,13 +1,15 @@
-# AGENTS.md — Kök kanalının çalışma kuralları
+# AGENTS.md — Santra kanalının çalışma kuralları
 
 Bu klasördeki tek kural dosyası budur. `CLAUDE.md`, `GEMINI.md` gibi dosyalar yalnızca buraya yönlendirir; içlerine kural yazılmaz. Hangi model, hangi araç, hangi cihaz olursan ol: işe buradan başla.
 
 ## 1. Ben kimim, ne yapıyorum
 
-- **Kanal:** Kök. Türkçede her gün kullandığımız kelimelerin nereden geldiğini, hangi dillerden ve yollardan geçip bize ulaştığını anlatan YouTube kanalı.
-- **Kategori:** Eğitim — dil ve tarih (etimoloji).
-- **Ekip:** Tek kişiyim. Konuyu araştırır, metni yazar ve seslendiririm. Ses kaydını sana veririm; kesim, sahne kurulumu, görsel, render ve yayın hazırlığı senin işin.
-- **Formatlar:** Uzun video "Kelime yolculuğu" (8–12 dk), kısa video "Kökçük" (60 sn altı), dizi "Sahte Kök" (halk etimolojisi çürütme, 4–6 dk).
+- **Kanal:** Santra. Futbolla ilgili her şeyi anlatan YouTube kanalı: kurallar, taktik, maçlar, oyuncular, kulüp tarihleri, veriler, gündem.
+- **Konu:** sabit değil. Her videonun konusunu ben seçerim ve ses kaydında anlatırım. Sen kaydı dinleyip neyi anlattığımı anlarsın, videoyu o konuya göre kurarsın. Konu uydurmazsın, genişletmezsin.
+- **Stil:** sabit. Renkler, yazı tipleri, saha, ışık, hareket her videoda aynı; hepsi kodda (`araclar/sahne/motor.js`) ve `marka/` altında.
+- **Görsel:** her kare kodla çizilir. three.js sahneleri, üstünde HTML yazı. Görsel üretilmez, stok ya da maç görüntüsü kullanılmaz (`hafiza/kod-disi-gorsel-yok.md`).
+- **Ekip:** Tek kişiyim. Konuyu araştırır, anlatır ve kaydederim. Ses kaydını sana veririm; kesim, konuyu anlama, sahne listesi, render ve yayın hazırlığı senin işin.
+- **Formatlar:** Uzun (8–15 dk), Kısa (60 sn altı, dikey), Gündem (3–6 dk, maçtan sonra).
 - **Kimlik ve üslup:** `marka/kimlik.md`, `marka/ses-tonu.md`
 
 ## 2. Oturum başında ne okunur
@@ -25,31 +27,38 @@ Başka hiçbir şeyi baştan okuma. Bir soruya cevap verirken hafızadan geliyor
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Giriş dosyası ve tek satırlık yönlendirmeler | Giriş |
 | `hafiza/` | Kontrollü hafıza: tek konulu küçük notlar + `DIZIN.md` | Bilgi |
 | `skills/` | İş tarifleri: bir işin baştan sona adımları | Bilgi |
-| `marka/` | Renkler, yazı tipleri, maskot Kurtçuk, ses tonu, prompt kalıpları | Bilgi |
-| `araclar/` | Sesi kesen, yazıya döken, render eden küçük programlar. Modelden bağımsız | Araçlar |
+| `marka/` | Renkler, yazı tipleri, hareket, sahne stili, ses tonu | Bilgi |
+| `araclar/` | Sesi kesen, yazıya döken programlar ve sahne motoru (`araclar/sahne/`). Modelden bağımsız | Araçlar |
 | `tasima/` | Yeni cihaz kurulumu, Drive senkronu, arşivleme | Taşıma |
-| `videolar/` | Her video için bir çalışma klasörü: metin, sahneler, durum | İş |
-| `medya/` | Ses, görsel, render. Git'e girmez, Drive'dan gelir | Taşıma |
+| `videolar/` | Her video için bir çalışma klasörü: metin, sahne listesi, durum | İş |
+| `medya/` | Ses ve render. Git'e girmez, Drive'dan gelir | Taşıma |
 | `sistem/` | Mimari, denetim, model farkları, yeni model deneme protokolü | Belge |
 
 Mimarinin neden böyle olduğu: `sistem/mimari.md`.
 
 ## 4. Bir video nasıl yapılır
 
-Bana bir ses kaydı verilip "videoya çevir" dendiğinde önce hangi format olduğunu anla (süre 2 dakikanın altındaysa kısa, değilse uzun; emin değilsen sor), sonra ilgili tarifi aç ve adım adım uygula:
+Bana bir ses kaydı verilip "videoya çevir" dendiğinde:
+
+1. Formatı anla: süre 2 dakikanın altındaysa kısa, değilse uzun. Maçtan hemen sonra kaydedilmişse ve ben "gündem" dediysem gündem. Emin değilsen sor.
+2. Kaydı yazıya dök ve **konuyu anla**: ne anlatılıyor, hangi türde (kural, taktik, maç, oyuncu, kulüp ve tarih, veri, gündem)? Türü bana söyle. Hangi türde hangi sahneler: `hafiza/konu-turleri.md`.
+3. İlgili tarifi aç ve adım adım uygula:
 
 | İş | Tarif |
 |---|---|
-| Ham kayıttan video metni | `skills/metin-hazirla/SKILL.md` |
-| Uzun video | `skills/uzun-video/SKILL.md` |
+| Ham kayıttan video metni, konunun türü | `skills/metin-hazirla/SKILL.md` |
+| Uzun video (gündem de bu tarifle) | `skills/uzun-video/SKILL.md` |
 | Kısa video | `skills/kisa-video/SKILL.md` |
 | Başlık, kapak, açıklama | `skills/baslik-kapak/SKILL.md` |
+| Katalogda olmayan yeni sahne (onayla) | `skills/sahne-yaz/SKILL.md` |
 
 Her videoda üç onay noktası var. Bunları atlama, "nasılsa doğru" deyip geçme:
 
 1. Kesilmiş sesi bana dinlet. Ben "tamam" demeden sahneye geçme.
-2. Sahne listesini göster. Ben onaylamadan görsel üretme.
+2. Sahne listesini ve konunun türünü göster. Ben onaylamadan render alma.
 3. Önce düşük kalitede önizleme render et. Ben onaylamadan son render alma.
+
+Sahneler yalnızca katalogdan seçilir: `araclar/sahne/KATALOG.md`. Anlattığım bir şey katalogdaki sahnelerle gösterilemiyorsa dur ve sor (`hafiza/sahne-yoksa-dur.md`).
 
 Yeni video klasörü `videolar/_sablon/` kopyalanarak açılır. Adlandırma: `hafiza/dosya-adlari.md`.
 
@@ -60,10 +69,10 @@ Her video klasöründe `durum.md` var. Her adım bitince güncelle: hangi adım 
 Bana "devam et" dendiğinde sıra şu:
 
 1. `git pull`
-2. `tasima/medya.sh cek <video>` ile o videonun medyasını Drive'dan çek.
+2. `bash tasima/medya.sh cek <video>` ile o videonun medyasını Drive'dan çek.
 3. `durum.md`'yi oku, "Sıradaki adım"dan başla.
 
-Laptopta yarım bırakılan iş masaüstünde, masaüstünde yarım kalan iş sunucuda bu üç adımla devam eder. Bu yüzden `durum.md` güncellenmeden oturum kapanmaz.
+Laptopta yarım bırakılan iş masaüstünde, masaüstünde yarım kalan iş sunucuda bu üç adımla devam eder. Render aynı `sahneler.json`'dan her cihazda aynı kareleri verir (`hafiza/belirlenim.md`). Bu yüzden `durum.md` güncellenmeden oturum kapanmaz.
 
 ## 6. Hafıza kuralları (kontrollü hafıza)
 
@@ -76,7 +85,7 @@ Hafızaya neyin yazılacağına ben karar veririm, sen değil. Her söylediğimi
 
 **Yazılmaz:**
 - O anlık beğeni ya da beğenmeme ("burası soluk kalmış", "bu sahne uzun oldu"). Bunlar sadece o videonun `durum.md`'sine not düşülür.
-- Tek videoya özgü tercih.
+- Tek videoya ya da tek konuya özgü tercih. Kanal her konuyu anlatır; "ofsayt anlatırken…" diye başlayan kural yazılmaz, gerekiyorsa genel bir notun tablosuna satır olur.
 - Senin tahminin, çıkarımın, "galiba böyle seviyor" dediğin şey.
 
 **Emin değilsen sor:** "Bunu kural olarak hafızaya alayım mı?" Cevap açıkça evet değilse yazma.
@@ -88,6 +97,7 @@ Hafızaya neyin yazılacağına ben karar veririm, sen değil. Her söylediğimi
 - Yeni not açınca `hafiza/DIZIN.md`'ye tek satır ekle. Dizinde olmayan not yok sayılır.
 - Yeni söylediğim şey eski bir notla çelişiyorsa eskisini sessizce değiştirme: ikisini yan yana göster, hangisinin geçerli olduğunu sor.
 - Not silmek, iki notu birleştirmek onaya tabidir.
+- Notta bir sayı varsa (7 kelime, 2,5 sn) ve aynı sayı kodda da geçiyorsa ikisini birlikte değiştir; kodun yorumunda notun adı yazar.
 
 Hafızanın sağlamlığını `python3 araclar/hafiza_kontrol.py` ile kontrol et. Her yeni nottan sonra çalıştır.
 
@@ -96,11 +106,13 @@ Hafızanın sağlamlığını `python3 araclar/hafiza_kontrol.py` ile kontrol et
 - Dosya silmek, taşımak ya da üzerine yazmak. Medya dahil, geçici dosya dahil.
 - Mail, mesaj, yorum göndermek.
 - YouTube'a ya da herhangi bir yere bir şey yüklemek, yayınlamak, zamanlamak.
-- Görsel kredi bütçesini aşmak (`hafiza/gorsel-kredi-butcesi.md`).
-- Gereken bir araç bağlı değilse başka bir yoldan iş uydurmak. Görsel aracı, ffmpeg, Drive bağlantısı yoksa dur ve söyle (`hafiza/gorsel-araci-yoksa-dur.md`).
+- Görsel üretmek, stok görsel ya da maç görüntüsü kullanmak. Her kare kodla çizilir (`hafiza/kod-disi-gorsel-yok.md`).
+- Yeni bir sahne modülü yazmak ya da sahne motorunun stilini (`STIL`: renk, yazı tipi) değiştirmek. Stil değişirse bütün videolar değişir.
+- Gereken bir araç yoksa başka bir yoldan iş uydurmak. Node, ffmpeg, Chromium, Drive bağlantısı yoksa dur ve söyle (`hafiza/sahne-yoksa-dur.md`).
 - Hafızaya not yazmak ya da bir `SKILL.md` dosyasını değiştirmek.
 - `git push --force`, geçmişi yeniden yazmak, dal silmek.
-- Bir kelimenin kökenini kaynak göstermeden kesin bilgi gibi metne yazmak (`hafiza/kaynak-ekranda.md`).
+- Bir rakamı, kuralı, skoru, transfer bedelini kaynak göstermeden kesin bilgi gibi ekrana koymak (`hafiza/kaynak-ekranda.md`).
+- Söylentiyi haber gibi anlatmak (`hafiza/soylenti-etiketi.md`).
 
 ## 8. Araçlar
 
@@ -110,15 +122,17 @@ Hepsi `araclar/` altında, hepsi düz komut satırı programı. Hangi model çal
 |---|---|
 | `python3 araclar/sessizlik_kes.py <ses>` | Sessizlikleri keser, `kesimler.json` yazar |
 | `python3 araclar/yaziya_dok.py <ses>` | Konuşmayı kelime zamanlarıyla yazıya döker, `.srt` üretir |
-| `python3 araclar/render.py <video-klasoru> --onizleme` | `sahneler.json`'dan video üretir. `--onizleme` 480p, bayraksız 1080p |
-| `python3 araclar/kredi.py durum <video-klasoru>` | Harcanan görsel kredisini bütçeyle karşılaştırır |
+| `node araclar/sahne_kontrol.mjs <video-klasoru>` | `sahneler.json`'ı kurallara göre kontrol eder. Render bunu kendisi de çalıştırır |
+| `node araclar/render.mjs <video-klasoru> --onizleme` | Sahneleri three.js ile çizip video yapar. `--onizleme` 480p, bayraksız 1080p, `--dikey` kısa video, `--kapak` kapak |
+| `node araclar/onizle.mjs <video-klasoru>` | Sahneleri tarayıcıda canlı oynatır, render almadan bakmak için |
+| `node araclar/render.mjs --ornekler` | Katalogdaki her sahnenin örnek karesi |
 | `python3 araclar/hafiza_kontrol.py` | Dizin, bağlantı ve giriş dosyası kontrolü |
 
-Ayrıntı: `araclar/README.md`.
+Ayrıntı: `araclar/README.md`. Sahne listesi ve alanları: `araclar/sahne/KATALOG.md`.
 
 ## 9. Git ve imza
 
-- Yazı olan her şey (kurallar, hafıza, tarifler, araçlar, metinler) özel GitHub reposunda. Medya asla git'e girmez.
+- Yazı olan her şey (kurallar, hafıza, tarifler, araçlar, sahne motoru, metinler) özel GitHub reposunda. Medya ve `node_modules` asla git'e girmez.
 - Commit mesajı Türkçe ve kısa. Son satırı her zaman `Ajan: <araç adı>`: `Ajan: Claude Code`, `Ajan: Antigravity`, `Ajan: Codex`, `Ajan: insan`. `.githooks/commit-msg` bu satır olmadan commit'e izin vermez.
 - Oturum bitmeden: `durum.md` güncel, commit atılmış, push edilmiş.
 
@@ -126,5 +140,5 @@ Ayrıntı: `araclar/README.md`.
 
 - Yeni araç başka bir dosya adına bakıyorsa o adla tek satırlık bir dosya aç: "Bu klasörün bütün kuralları AGENTS.md dosyasında…" Başka hiçbir şeyi kopyalama, kuralları çoğaltma.
 - Yeni bir modeli denemek: `sistem/model-denemesi.md`.
-- Modeller arası bilinen farklar (görsel üretim yolu, kural titizliği): `sistem/model-farklari.md`.
+- Modeller arası bilinen farklar (giriş dosyası, kural titizliği, sahne seçimi): `sistem/model-farklari.md`. Görüntü modele göre değişmez; kodla çizilir.
 - Bu sistemi kuran ya da son büyük değişikliği yapan ajan sistemi denetlemez. Denetim başka bir ajanla yapılır: `sistem/denetim.md`.

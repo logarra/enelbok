@@ -1,15 +1,16 @@
 ---
 tur: kural
-tarih: 2026-10-15
+tarih: 2026-10-04
 kaynak: kullanıcının sözü
 ---
-# Başlık kalıbı
+# Başlık kuralları
 
-- En fazla 55 karakter.
-- İçinde mutlaka günün kelimesi geçer.
-- Tercih edilen biçim: kelime + merak uyandıran soru. Ör. "Kahve neden önce başka bir içeceğin adıydı?"
-- Kesin olmayan bilgi başlığa konmaz ([[emin-degilsek-soyle]]).
-- Kalın harfle bağırma, emoji, "ŞOK" yok ([[sevmediklerim]]).
-- Her video için 5 seçenek hazırlanır, ben seçerim.
+- En fazla 60 karakter.
+- Bir soru ya da şaşırtıcı bir bilgi: "Elleriniz neden hiç ofsayt olmaz?"
+- Büyük harfle yazılmış kelime, ünlem, emoji, "ŞOK" yok: [[sevmediklerim]].
+- Başlıktaki vaat videonun ilk 2 dakikasında karşılanır.
+- Takım ve oyuncu adları doğru yazılır, kısaltılmaz.
+- Söylenti kesinmiş gibi yazılmaz: [[soylenti-etiketi]].
+- Beş seçenek yazılır, her birine 0–100 arası puan verilir, kullanıcı seçer: `skills/baslik-kapak/SKILL.md`.
 
-İlgili: [[kapak-kalibi]], [[yayin-takvimi]]
+Kapak başlığın tekrarı değildir: [[kapak-kalibi]]

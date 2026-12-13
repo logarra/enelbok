@@ -1,54 +1,65 @@
 ---
 name: metin-hazirla
-description: Ham ses kaydından ya da kaba notlardan Kök kanalının video metnini hazırlar. Yapısı bozuk cümleleri düzeltir, köken iddialarını kaynakla doğrular, metni dört bölüme ayırır. Kullanıcı "metni hazırla", "kaydı metne çevir" dediğinde ya da uzun/kısa video tarifi metin istediğinde kullanılır.
+description: Ham ses kaydından Santra kanalının video metnini hazırlar. Kaydı yazıya döker, anlatılan konunun türünü (kural, taktik, maç, oyuncu, kulüp ve tarih, veri, gündem) belirler, yapısı bozuk cümleleri düzeltir, rakam ve kuralları kaynakla doğrular, metni bölümlere ayırır. Kullanıcı "metni hazırla", "kaydı metne çevir" dediğinde ya da uzun/kısa video tarifi metin istediğinde kullanılır.
 ---
 
 # Video metni hazırlama
 
-**Girdi:** `medya/<video>/ham.wav` (ham kayıt) ya da `videolar/<video>/notlar.md` (kaba notlar).
+**Girdi:** `medya/<video>/ham.wav`
 **Çıktı:** `videolar/<video>/metin.md`
 
-## Adımlar
+Konuyu kullanıcı seçer ve kayıtta anlatır. Bu tarif konunun ne olduğunu bulur; konu uydurmaz, eklemez.
 
-### 1. Durumu oku
+## 1. Durumu oku
 `videolar/<video>/durum.md` varsa oku. Metin daha önce başlamışsa kaldığı yerden devam et.
 
-### 2. Yazıya dök
+## 2. Yazıya dök
 ```bash
 python3 araclar/yaziya_dok.py medya/<video>/ham.wav
 ```
-Çıktı: `medya/<video>/yazi.json` ve `medya/<video>/yazi.srt`. Bu dosyalar medya klasöründe kalır; metin dosyası değildir.
+Çıktı: `medya/<video>/yazi.json` ve `yazi.srt`. Bunlar medya klasöründe kalır.
 
-### 3. Dinle, düzelt — ama sadece yapıyı
-Ham kayıttaki cümleleri oku:
+## 3. Konunun türünü bul
+Yazıya dökülmüş kaydı baştan sona oku ve konunun türünü belirle (hafıza: `konu-turleri`):
+
+- Kural, taktik, maç, oyuncu, kulüp ve tarih, veri, gündem ve transfer.
+- Kayıt birden fazla türe giriyorsa hangi bölümün hangi türde olduğunu yaz.
+- Gerçek kulüp, oyuncu, maç, tarih geçiyorsa listele: bunlar doğrulanacak.
+
+Metnin en üstüne yaz:
+
+```markdown
+Konu: Presin anatomisi
+Tür: taktik (2:40–4:10 arası maç)
+Geçenler: 4-3-3, 4-4-2, PPDA
+```
+
+Türü kullanıcıya söyle: "Bunu taktik videosu olarak anladım." Emin değilsen sor.
+
+## 4. Düzelt — ama sadece yapıyı
 - Yarım kalmış, tekrarlanmış, yapısı bozuk cümleleri düzelt.
-- Konuşma dilini koru. Cümleleri edebi hale getirme, kelime değiştirme, kendi fikrini ekleme.
+- Konuşma dilini koru. Kelime değiştirme, kendi fikrini ekleme, konuyu genişletme.
 - Bir cümleyi tamamen yeniden yazman gerekiyorsa işaretle: `[YENİDEN YAZILDI: eski hali]`.
-- Üslup için: `marka/ses-tonu.md`.
+- Terimler ilk geçtiğinde açıklanmış mı bak (hafıza: `terim-kullanimi`). Açıklanmamışsa ekleme; kullanıcıya söyle.
+- Üslup: `marka/ses-tonu.md`.
 
-### 4. Bölümlere ayır
-Uzun videoysa metni dört bölüme ayır: `## Bugün`, `## Dün`, `## Yol`, `## Dönüş` (hafıza: `anlatim-iskeleti`). Kısa videoda bölüm yok.
+## 5. Bölümlere ayır
+Uzun videoda dört bölüm: `## Başlama düdüğü`, `## Kural kitabı`, `## Sahada`, `## Uzatmalar` (hafıza: `anlatim-iskeleti`). Kısa videoda bölüm yok.
 
-### 5. Köken iddialarını işaretle ve doğrula
-Kelimenin kökeni, hangi dilden geldiği, ne zaman girdiği hakkındaki her cümle bir iddiadır.
-- Her iddianın sonuna `[KAYNAK: Kaynak adı — madde]` koy (hafıza: `kaynak-ekranda`).
-- Kaynakları `hafiza/guvenilir-sozlukler.md`'deki sırayla ara.
-- **Her dil etiketini ikinci bir kaynakla doğrula** (hafıza: `hata-2026-10-kitap-dil-etiketi`).
-- Kaynak bulamadığın iddiayı sil ya da "kesin değil" diye yeniden yaz; ikisini de bana göster (hafıza: `emin-degilsek-soyle`).
-- Tarihleri yüzyıl olarak ver (hafıza: `tarih-verme`).
+## 6. Doğrula ve kaynak işaretle
+Her rakam, kural maddesi, tarih, skor, transfer bedeli için:
+- Kaynağı bul (hafıza: `guvenilir-kaynaklar`). Cümlenin sonuna `[KAYNAK: Kaynak adı · bölüm ya da tarih]` ekle.
+- Bulamazsan `[KAYNAK YOK]` yaz ve kullanıcıya listele. Kaynaksız rakam render'a giremez (hafıza: `kaynak-ekranda`).
+- Kaynaklar uyuşmuyorsa: `emin-degilsek-soyle`. Söylentiyse: `soylenti-etiketi`.
+- Kayıtta söylenen bir rakam kaynakla tutmuyorsa düzeltme; işaretle: `[KONTROL: kayıtta 47 bin, maç raporunda 41.233]`. Kararı kullanıcı verir.
 
-### 6. Duraklamaları işaretle
-Şaka ya da şaşırtıcı bilgiden önceki duraklamaları `[DUR]` ile işaretle; sessizlik kesme aracı bunları korur.
+## 7. İşaretler
+| İşaret | Anlamı |
+|---|---|
+| `[KAYNAK: …]` | Bu cümle kaynak kartı alır |
+| `[DUR]` | Bu duraklama kesilmez (hafıza: `sessizlik-ayari`) |
+| `[SAHNE: saha3d]` | Kullanıcı burada belli bir sahne istedi |
+| `[KONTROL: …]` | Kayıtla kaynak uyuşmuyor |
 
-### 7. Bana göster
-Şunları birlikte göster:
-- Metnin tamamı.
-- `[YENİDEN YAZILDI]` işaretli cümlelerin listesi.
-- Kaynak bulunamayan ya da kaynakları ayrışan iddiaların listesi.
-
-Onay gelmeden metni "bitti" sayma.
-
-### 8. Kaydet
-- `videolar/<video>/metin.md`'ye yaz.
-- `durum.md`'de "Metin" adımını işaretle.
-- Commit: `metin: <video> metni hazır` + `Ajan: <araç adı>`.
+## 8. Göster
+Metni, türü, `[KAYNAK YOK]` ve `[KONTROL]` listesini göster. `durum.md`: "Metin hazır, onay bekliyor".

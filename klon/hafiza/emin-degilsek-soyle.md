@@ -1,13 +1,14 @@
 ---
 tur: kural
-tarih: 2026-09-20
+tarih: 2026-09-18
 kaynak: kullanıcının sözü
 ---
-# Kesin olmayan köken "kesin değil" diye söylenir
+# Kesin olmayan bilgi "kesin değil" diye söylenir
 
-- Kaynaklar bir konuda ayrışıyorsa ya da köken "muhtemelen" diye veriliyorsa metinde de aynen öyle söylenir: "Bu konuda kaynaklar ayrışıyor."
-- Ekranda kaynak kartının yanında küçük bir soru işareti mührü çıkar.
-- İki görüş varsa ikisi de söylenir, hangisinin daha çok kabul gördüğü belirtilir.
-- Kesin olmayan bilgi asla başlığa, kapağa ya da kancaya konmaz ([[acilis-kancasi]], [[baslik-kalibi]]).
+Eski maçların seyirci sayısı, kuruluş tarihleri, transfer bedelleri, "ilk kez" iddiaları çoğu zaman kaynaktan kaynağa değişir.
 
-İlgili: [[kaynak-ekranda]], [[halk-etimolojisi]]
+- İki kaynak farklı söylüyorsa ikisi de söylenir: "Kulüp 1905 diyor, bazı kaynaklar 1907."
+- Kaynak kartına ikisi de yazılır: [[kaynak-ekranda]].
+- "Tarihte ilk", "en çok", "rekor" gibi iddialar ancak kaynak bunu açıkça söylüyorsa kullanılır.
+- Rakam dramatik dursun diye yuvarlanmaz. 47.312 seyirci "yaklaşık 47 bin" olabilir, "50 bin" olamaz.
+- Söylenti başka bir şey: [[soylenti-etiketi]]

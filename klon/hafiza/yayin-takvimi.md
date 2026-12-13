@@ -1,13 +1,13 @@
 ---
-tur: bilgi
-tarih: 2026-10-01
+tur: tercih
+tarih: 2026-10-30
 kaynak: kullanıcının sözü
 ---
-# Yayın günleri
+# Ne zaman yayınlanır
 
-- Uzun video: iki haftada bir, perşembe 19:00.
-- Kökçük (kısa): pazartesi ve cuma 12:30.
-- Sahte Kök: ayda bir, ayın son pazarı.
-- Yükleme ve zamanlamayı ben yaparım; sen sadece `yayin.md`'yi hazırlarsın (`AGENTS.md`, bölüm 7).
+- Uzun video: perşembe 20:00.
+- Kısa video: salı ve cumartesi 12:00.
+- Gündem videosu: büyük bir maçtan sonraki gün 18:00'e kadar. Haftada en fazla bir tane.
+- Derbi akşamına uzun video konmaz; bir gün sonraya kayar.
 
-İlgili: [[baslik-kalibi]], [[dosya-adlari]]
+Yayınlamak, zamanlamak kullanıcının işidir; ajan sadece önerir (`AGENTS.md`, bölüm 7).

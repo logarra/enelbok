@@ -1,15 +1,11 @@
 ---
 tur: kural
-tarih: 2026-10-03
+tarih: 2026-09-15
 kaynak: kullanıcının sözü
 ---
-# Ses ve müzik seviyeleri
+# Ses seviyesi
 
-- Son miks: −14 LUFS (YouTube).
-- Anlatım altında müzik yok. Müzik sadece geçişlerde: [[muzik-motifi]].
-- Geçiş müziği konuşmayla çakışırsa konuşmanın 22 dB altında.
-- Ses efekti (mühür sesi, kâğıt hışırtısı) konuşmanın 12 dB altında.
-
-Bu sayılar tariflerde tekrar yazılmaz; tarifler bu nota bağlanır.
-
-İlgili: [[sessizlik-ayari]]
+- Son videonun ses seviyesi −14 LUFS, gerçek tepe −1,5 dBTP. `render.mjs` bunu `loudnorm` ile kendisi yapar.
+- Ses kaydı ham haliyle verilir; ajan sese efekt, gürültü giderme eklemez. Kayıt kötüyse söyler.
+- Müzik ve efekt: [[muzik]]
+- Kesim ayarı: [[sessizlik-ayari]]

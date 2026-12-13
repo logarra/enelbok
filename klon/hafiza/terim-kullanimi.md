@@ -1,13 +1,14 @@
 ---
 tur: kural
-tarih: 2026-10-20
-kaynak: kullanıcının sözü — ikinci kez söylendi, not alındı
+tarih: 2026-09-02
+kaynak: kullanıcının sözü — "Terim kullan ama ilk geçtiğinde ne olduğunu söyle."
 ---
-# Teknik terimler
+# Terimler nasıl kullanılır
 
-- Dilbilim terimi ilk geçtiği yerde tek cümleyle açıklanır, sonra rahatça kullanılır.
-- Türkçe karşılığı yerleşikse o kullanılır: "ek" (sufiks değil), "ses değişimi" (fonetik değişim değil), "alıntı kelime".
-- "Morfem", "fonem" gibi terimler ancak videonun konusu buysa.
-- Terimi açıklayan cümle bir köken iddiası taşıyorsa kaynak kartı gerekir: [[kaynak-ekranda]].
+- Türkçesi yerleşmiş terim Türkçe söylenir: ofsayt, korner, taç, serbest vuruş, kaleci, stoper.
+- Türkçesi yerleşmemiş terim ilk geçtiğinde açıklanır, sonra kısaca kullanılır. Ör. "topu kaybettiği anda hemen geri kazanmaya çalışmak, yani gegenpressing".
+- Kısaltmalar ilk geçişte açılır: "gol beklentisi, kısaca xG", "video yardımcı hakem, VAR".
+- Ekrandaki yazı Türkçedir. İngilizce terim ekrana ancak parantez içinde, ikinci planda yazılır.
+- Kural maddeleri IFAB'ın numarasıyla anılır: "Kural 11". Madde adı Türkçe çevirisiyle verilir: [[guvenilir-kaynaklar]].
 
-İlgili: [[kitle]]
+Kitle neden böyle istiyor: [[kitle]]

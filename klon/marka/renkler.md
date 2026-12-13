@@ -1,26 +1,25 @@
 # Renkler
 
-Bütün renkler doğal boyalardan adını alır. Hafızadaki kısa hali: `hafiza/renk-paleti.md`.
+Dört ana renk, iki yardımcı. Kod içinde `araclar/sahne/motor.js` → `STIL.renk`. Renk değiştirmek motorda tek satırdır ama onaya tabidir: bütün videoların görünüşü değişir.
 
-| Ad | HEX | RGB | Kaynağı |
+| Ad | Kod adı | Hex | Nerede |
 |---|---|---|---|
-| Kökboya | `#B3212E` | 179, 33, 46 | Kökboya bitkisinin kökünden çıkan kırmızı |
-| Çivit | `#283081` | 40, 48, 129 | Çivit otundan çıkan mavi |
-| Cehri | `#F2B33D` | 242, 179, 61 | Cehri meyvesinden çıkan sarı |
-| Kâğıt | `#FBF8F3` | 251, 248, 243 | Zemin |
-| Mürekkep | `#17151C` | 23, 21, 28 | Yazı |
-| Soluk çivit | `#C9CCE6` | 201, 204, 230 | Harita karaları, ikincil zemin |
+| Gece | `gece` | `#0b0f14` | Gökyüzü, arka plan, kart zemini |
+| Çim | `cim1` / `cim2` | `#0f4a2a` / `#13592f` | Sahanın iki şerit rengi |
+| Tebeşir | `tebesir` | `#f4f1ea` | Saha çizgileri, yazı, A takımı |
+| Projektör | `projektor` | `#ffd23f` | Vurgu kelimesi, B takımı, oklar, kaynak çizgisi |
+| Kart | `kart` | `#e63946` | Sadece ofsayt çizgisi ve kırmızı kart |
+| Duman | `duman` | `#8a94a0` | İkincil yazı, eksen adları |
+| Tribün | `tribun` | `#161c24` | Tribün ve kuleler |
 
-## Oranlar
-Bir karede kabaca: kâğıt %60, çivit ya da soluk çivit %25, kökboya %10, cehri %5.
+## Kurallar
+- Ekranda aynı anda en fazla bir projektör sarısı vurgu kelimesi.
+- Kart kırmızısı başka hiçbir şey için kullanılmaz; görünce izleyici "çizgi" ya da "kart" anlamalı.
+- Takım renkleri: A tebeşir, B projektör. Gerçek kulübün ana rengi kullanılabilir: `hafiza/kulup-renkleri.md`.
+- Beyaz `#ffffff` ve siyah `#000000` yok. Her zaman tebeşir ve gece.
 
-## Eşleşmeler
-- Kökboya üstüne yazı: kâğıt rengi. Mürekkep değil.
-- Çivit üstüne yazı: kâğıt rengi.
-- Cehri üstüne yazı: mürekkep.
-- Kökboya ile cehri yan yana büyük alan olarak kullanılmaz; ancak Kurtçuk'un elindeki mühür gibi küçük bir ayrıntıda buluşurlar.
-
-## Kullanılmayanlar
-- Gradyan, parıltı, neon.
-- Saf siyah `#000000` ve saf beyaz `#FFFFFF`. Yerine mürekkep ve kâğıt.
-- Yeşil: kanalın renklerinde yok. Bir bitkiyi anlatırken bile soluk çivit kullanılır.
+## Okunurluk
+- Tebeşir gece üstünde: kontrast yaklaşık 17:1.
+- Projektör gece üstünde: yaklaşık 13:1.
+- Gece tebeşir üstünde (saha etiketleri): yaklaşık 17:1.
+- Projektör tebeşir üstünde kullanılmaz: okunmaz.

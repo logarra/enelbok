@@ -3,11 +3,10 @@ tur: kural
 tarih: 2026-09-15
 kaynak: kullanıcının sözü
 ---
-# Kesimi ben dinlemeden sahneye geçilmez
+# Kesilmiş ses dinletilmeden sahneye geçilmez
 
-- Sessizlik kesildikten sonra kesilmiş ses bana dinletilir. "Tamam" demeden sahne kurulmaz.
-- Dinletirken kesim sayısını ve toplam süredeki değişimi söyle: "47 kesim, 6:12 → 5:31".
-- Şüpheli kesimleri (bir kelimenin yarısını yemiş olabilecek, 0,1 saniyeden kısa konuşma parçaları) ayrıca listele.
-- Bu, üç onay noktasının ilki (`AGENTS.md`, bölüm 4).
+ONAY 1. Sessizlik kesildikten sonra `kesik.wav` kullanıcıya dinletilir. Kullanıcı "tamam" demeden yazıya dökme ve sahne listesine geçilmez.
 
-İlgili: [[sessizlik-ayari]]
+- Dinletirken söylenecekler: ilk ve son süre, kaç kesim yapıldığı, korunan `[DUR]` noktaları.
+- Kullanıcı "şurası kesilmemeli" derse o noktaya `--koru` ile tekrar kesilir. Bu bir video için verilen karardır, hafızaya yazılmaz; `durum.md`'ye not düşülür.
+- Ayar değiştirilmesi istenirse: [[sessizlik-ayari]]
