@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Her commit mesajında "Ajan: <kim>" satırı olmak zorunda.
+# Aynı klasörde birden fazla yapay zekâ çalışıyor; bir şey bozulursa kimin yaptığı belli olsun.
+# Kurulum: tasima/yeni-cihaz.sh bunu "git config core.hooksPath .githooks" ile açar.
+
+mesaj_dosyasi="$1"
+
+if ! grep -qE '^Ajan: .+' "$mesaj_dosyasi"; then
+  echo "Commit reddedildi: mesajın sonuna 'Ajan: <araç adı>' satırı ekle." >&2
+  echo "Örnekler: 'Ajan: Claude Code', 'Ajan: Antigravity', 'Ajan: Codex', 'Ajan: insan'" >&2
+  exit 1
+fi

@@ -1,0 +1,14 @@
+{
+  "video": "_deneme",
+  "format": "kisa",
+  "ses": "kesik.wav",
+  "sahneler": [
+    { "id": "s01", "bas": 0.0, "son": 1.4, "tur": "kelime", "yazi": "çay" },
+    { "id": "s02", "bas": 1.4, "son": 2.8, "tur": "kelime", "yazi": "tea" },
+    { "id": "s03", "bas": 2.8, "son": 5.6, "tur": "harita", "duraklar": ["Çin", "İran", "Anadolu"],
+      "kaynak": "Nişanyan Sözlük — çay" },
+    { "id": "s04", "bas": 5.6, "son": 8.4, "tur": "harita", "duraklar": ["Çin", "Hollanda", "İngiltere"],
+      "kaynak": "Nişanyan Sözlük — çay" },
+    { "id": "s05", "bas": 8.4, "son": 10.0, "tur": "yazi", "yazi": "Bir dahaki kelimede görüşürüz." }
+  ]
+}

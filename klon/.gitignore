@@ -1,0 +1,23 @@
+# Medya git'e girmez: Drive'da durur, yerelde medya/ altına senkronlanır.
+medya/*
+!medya/README.md
+
+# Ne olur ne olmaz: medya uzantıları repo'nun hiçbir yerine girmesin.
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.psd
+
+# Python
+.venv/
+__pycache__/
+
+# Gizli bilgiler asla repoda durmaz.
+.env
+rclone.conf
