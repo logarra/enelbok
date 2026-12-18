@@ -13,6 +13,11 @@
 #
 # Drive'da silinen dosyalar çöp kutusuna gider (30 gün geri alınabilir).
 # Telefondaki klasörde silinen dosyalar kalıcı olarak silinir.
+#
+# Drive'da silmek için giriş şart (herkese açık link sadece görme/indirme izni verir).
+# Girişte "sign-in rate limit / oturum açma sınırı" hatası çıkarsa: o sınır rclone'un
+# herkesin ortak kullandığı Google anahtarına konuyor. Arayüzdeki "Kendi anahtarınla bağlan"
+# bölümünden kendi ücretsiz Google anahtarınla giriş yap; adımlar orada yazıyor.
 set -euo pipefail
 
 # ---------- Ayarlar (arayüzden de değiştirilebilir) ----------
@@ -135,17 +140,28 @@ def klasor_id(s):
     raise Hata('Drive klasör bağlantısı ya da kimliği anlaşılamadı.')
 
 
-def giris():
+def kendi_anahtar():
+    b = drive_ayari()
+    return bool(b and b.get('client_id'))
+
+
+def giris(cid='', csec=''):
     try:
-        if drive_bagli():
+        if drive_bagli() and not cid:
             with KILIT:
                 D['drive']['bagli'] = True
             guncelle(asama='hazir', mesaj='Drive zaten bağlı.')
             return
         b = drive_ayari()
-        if b and b.get('type') == 'drive' and not b.get('token'):
+        if b and b.get('type') == 'drive' and (cid or not b.get('token')):
+            # yarım kalmış giriş ya da kendi anahtarıyla yeniden bağlanma: eski kaydı kaldır
             subprocess.run(['rclone', 'config', 'delete', AYAR['remote']], capture_output=True, timeout=60)
-        p = subprocess.Popen(['rclone', 'config', 'create', AYAR['remote'], 'drive', 'scope=drive'],
+        with KILIT:
+            D['drive'].update(bagli=False, kendi=bool(cid))
+        komut = ['rclone', 'config', 'create', AYAR['remote'], 'drive', 'scope=drive']
+        if cid:
+            komut += ['client_id=' + cid, 'client_secret=' + csec]
+        p = subprocess.Popen(komut,
                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                              text=True, bufsize=1, encoding='utf-8', errors='replace')
         ISLEM[0] = p
@@ -160,13 +176,13 @@ def giris():
         ISLEM[0] = None
         bagli = drive_bagli()
         with KILIT:
-            D['drive'].update(bagli=bagli, url=None)
+            D['drive'].update(bagli=bagli, url=None, kendi=kendi_anahtar())
         if bagli:
             guncelle(asama='hazir', mesaj="Drive bağlandı. Şimdi 'Tara ve planla'ya bas.")
         elif DUR.is_set():
-            guncelle(asama='hazir', mesaj='Giriş iptal edildi.')
+            guncelle(asama='hazir', mesaj='Giriş iptal edildi.' + ('' if cid else ' Google "oturum açma sınırı" dediyse aşağıdaki "Kendi anahtarınla bağlan" bölümünü kullan.'))
         else:
-            guncelle(asama='hata', mesaj='Drive girişi tamamlanmadı. Günlüğe bak, tekrar dene.')
+            guncelle(asama='hata', mesaj='Drive girişi tamamlanmadı. Google sınır hatası verdiyse "Kendi anahtarınla bağlan" bölümünü kullan.')
     except Exception as e:
         ISLEM[0] = None
         with KILIT:
@@ -239,7 +255,10 @@ def listele(kaynak, yer):
         r = subprocess.run(['rclone', 'lsf', *drive(yer), '--files-only', '--max-depth', '1'],
                            capture_output=True, text=True, timeout=1800, encoding='utf-8', errors='replace')
         if r.returncode:
-            raise Hata('Drive klasörü okunamadı: ' + son_satirlar(r.stderr))
+            ek = ''
+            if re.search(r'rateLimit|quota|403', r.stderr, re.I):
+                ek = ' (Google\'ın ortak kota sınırı olabilir: "Kendi anahtarınla bağlan" bölümünden bağlan.)'
+            raise Hata('Drive klasörü okunamadı: ' + son_satirlar(r.stderr) + ek)
         return [x for x in r.stdout.splitlines() if x]
     if not os.path.isdir(yer):
         raise Hata('Klasör bulunamadı: %s (Termux için bir kez termux-setup-storage çalıştır)' % yer)
@@ -419,9 +438,16 @@ class H(BaseHTTPRequestHandler):
         if yol == '/giris':
             if not shutil.which('rclone'):
                 return self.js({'hata': 'rclone kurulu değil. Termux: pkg install rclone'}, 409)
+            cid = str(v.get('client_id') or '').strip()
+            csec = str(v.get('client_secret') or '').strip()
+            if cid or csec:
+                if not re.fullmatch(r'[0-9A-Za-z._-]+\.apps\.googleusercontent\.com', cid):
+                    return self.js({'hata': 'Client ID ".apps.googleusercontent.com" ile biter; tamamını kopyala.'}, 400)
+                if not re.fullmatch(r'[0-9A-Za-z_-]{10,}', csec):
+                    return self.js({'hata': 'Client secret eksik ya da hatalı kopyalanmış.'}, 400)
             with KILIT:
                 D['drive']['url'] = None
-            h = baslat('giris', giris)
+            h = baslat('giris', giris, cid, csec)
         elif yol == '/tara':
             kaynak = v.get('kaynak')
             try:
@@ -500,6 +526,9 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;color:var(--sari)}
 .kutu.bilgi{background:#122033;border:1px solid #23415f;color:#b9d6f2}
 .kutu button{margin:8px 8px 0 0;min-height:40px;border-radius:10px;border:1.5px solid currentColor;background:none;color:inherit;font-size:14px;font-weight:600;padding:0 12px;cursor:pointer;max-width:100%;text-align:left;word-break:break-all}
 details summary{cursor:pointer;color:var(--soluk);font-size:14px;margin-top:12px;min-height:32px}
+#anahtarD summary{color:#7cc4ff}
+.adim{margin:8px 0 0;padding-left:22px;font-size:14px;color:var(--yazi)}
+.adim li{margin:6px 0}
 a{color:#7cc4ff}
 .donen{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:d .8s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes d{to{transform:rotate(360deg)}}
@@ -523,6 +552,23 @@ a{color:#7cc4ff}
       <button class="btn ikincil" id="giris">Drive'a giriş yap</button>
       <div id="girisNot" class="kutu bilgi" hidden>Tarayıcıda Google giriş sayfası açılıyor. Hesabını seç, izin ver; “Success” yazısını görünce bu sekmeye dön. Açılmadıysa: <a id="girisLink" href="#" target="_blank" rel="noopener">giriş sayfasını aç</a>
         <div><button id="vazgec">Vazgeç</button></div></div>
+      <details id="anahtarD">
+        <summary>Google “oturum açma sınırı” mı dedi? Kendi anahtarınla bağlan</summary>
+        <p class="kucuk">O sınır senin hesabına değil, rclone'un herkesin ortak kullandığı Google anahtarına konuyor. Kendi ücretsiz anahtarını bir kez alırsan takılmazsın. Google Cloud'da, giriş yaptığın hesapla:</p>
+        <ol class="adim">
+          <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Yeni proje oluştur</a>; adı ne olursa olur (ör. kare-azalt).</li>
+          <li><a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API</a> sayfasında <b>Etkinleştir</b>.</li>
+          <li><a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a> (eski adı OAuth izin ekranı) → <b>Başlayın</b>: uygulama adı yaz, e-postanı seç, kitle <b>Harici</b>, kaydet.</li>
+          <li><a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Kitle</a> → <b>Test kullanıcıları</b> → kendi Gmail adresini ekle.</li>
+          <li><a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">İstemciler</a> → <b>İstemci oluştur</b> → tür <b>Masaüstü uygulaması</b> → oluştur. Çıkan iki değeri aşağı yapıştır.</li>
+        </ol>
+        <label for="cid">Client ID</label>
+        <input id="cid" type="text" placeholder="…apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label for="csec">Client secret</label>
+        <input id="csec" type="text" placeholder="GOCSPX-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn ikincil" id="girisK">Kendi anahtarımla giriş yap</button>
+        <p class="kucuk">Google “Bu uygulama doğrulanmadı” derse <b>Devam</b>'a bas: uygulama senin, test kullanıcısı sensin. Test modundaki giriş 7 gün geçerli, bu iş için yeter. Anahtar yalnızca bu telefondaki rclone ayarına kaydedilir.</p>
+      </details>
       <label for="klasor">Drive klasörü (bağlantı ya da kimlik)</label>
       <input id="klasor" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
     </div>
@@ -622,7 +668,7 @@ async function istek(yol, veri) {
     const j = await r.json().catch(() => ({hata: 'Cevap okunamadı.'}));
     if (!r.ok || j.hata) throw new Error(j.hata || ('HTTP ' + r.status));
     yokla(true);
-  } catch (e) { istekHata = e.message; mesaj(e.message, 'hata'); }
+  } catch (e) { istekHata = e.message; mesaj(e.message, 'hata'); $('#mesaj').scrollIntoView({block: 'center'}); }
 }
 function tara() {
   istek('/tara', {kaynak, yer: kaynak === 'drive' ? $('#klasor').value : $('#yerel').value,
@@ -630,6 +676,11 @@ function tara() {
 }
 $('#tara').addEventListener('click', tara);
 $('#giris').addEventListener('click', () => istek('/giris'));
+$('#girisK').addEventListener('click', () => {
+  const cid = $('#cid').value.trim(), csec = $('#csec').value.trim();
+  if (!cid || !csec) { $(cid ? '#csec' : '#cid').focus(); return; }
+  istek('/giris', {client_id: cid, client_secret: csec});
+});
 $('#vazgec').addEventListener('click', () => istek('/durdur'));
 $('#durdur').addEventListener('click', () => istek('/durdur'));
 $('#sil').addEventListener('click', () => {
@@ -651,10 +702,12 @@ function ciz() {
   $('#kopuk').hidden = true;
   const roz = $('#rozet');
   if (!dr.rclone) { roz.textContent = 'rclone yok'; roz.className = 'rozet yok'; }
-  else if (dr.bagli) { roz.textContent = 'Bağlı'; roz.className = 'rozet ok'; }
+  else if (dr.bagli) { roz.textContent = dr.kendi ? 'Bağlı · kendi anahtarın' : 'Bağlı'; roz.className = 'rozet ok'; }
   else { roz.textContent = 'Bağlı değil'; roz.className = 'rozet yok'; }
   $('#giris').hidden = !!dr.bagli || !dr.rclone;
   $('#giris').disabled = mesgul;
+  $('#girisK').disabled = mesgul;
+  $('#anahtarD').hidden = !dr.rclone;
   $('#girisNot').hidden = as !== 'giris';
   if (dr.url) $('#girisLink').href = dr.url;
   $('#tara').disabled = mesgul;
@@ -755,6 +808,7 @@ yokla();
 def main():
     with KILIT:
         D['drive']['bagli'] = drive_bagli()
+        D['drive']['kendi'] = kendi_anahtar()
     sunucu = None
     for port in range(AYAR['port'], AYAR['port'] + 20):
         try:
